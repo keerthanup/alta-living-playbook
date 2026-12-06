@@ -365,7 +365,7 @@ flowchart LR
 | 14 | Shruti | Refund the deposit minus documented damages within 7 days | Refund |
 | 15 | Keerthan | Ask for a review and an HR referral. Set the home back to Ready | Home Ready |
 
-**Issue response (proposed):** urgent (no water, no power, lock failure) is acknowledged in 30 minutes and fixed in 4 hours. Everything else is fixed in 48 hours.
+**Issue response:** urgent (no water, no power, lock failure) is acknowledged in 30 minutes and fixed in 4 hours. Everything else is fixed in 48 hours.
 
 **Track:** request to move-in time, share of requests met within 48 hours, vacancy days between stays, extension rate, issues per stay.
 
@@ -478,9 +478,8 @@ A home has to pass this checklist before it's listed, whether it's an Alta home 
 
 Answer these and I'll update the playbook and diagrams.
 
-1. **Issue response times:** 30 minutes to acknowledge, 4 hours to fix urgent issues, 48 hours for the rest?
-2. **Qualified company:** what's the minimum? For example, 2+ relocating joiners a quarter.
-3. **Corporate rate card:** same as individuals, or a volume rate for 3+ homes?
-4. **Margin target:** what floor triggers a fix plan?
-5. **GST:** structure for company-pay invoices. Needs a CA.
-6. **Backup:** who runs ops when Keerthan is away?
+1. **Qualified company:** what's the minimum? For example, 2+ relocating joiners a quarter.
+2. **Corporate rate card:** same as individuals, or a volume rate for 3+ homes?
+3. **Margin target:** what floor triggers a fix plan?
+4. **GST:** structure for company-pay invoices. Needs a CA.
+5. **Backup:** who runs ops when Keerthan is away?
