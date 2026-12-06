@@ -471,7 +471,7 @@ A home has to pass this checklist before it's listed, whether it's an Alta home 
 **Growth targets (Aditya, 5–8 hours a week):**
 - Cost per direct booking tracked by channel from week 2. Ceiling: Airbnb's fee on a monthly stay (about ₹6,000 on a ₹40k month, verify the actual fee)
 - About 10 qualified long-stay leads a week from direct channels and LinkedIn
-- Direct share of flexi bookings from about 9% to 30%+ **(proposed)**
+- Direct share of flexi bookings from about 9% to 30%+
 - 5 corporate intros handed to Hitanshu (SAP plus 4 cohort companies). Hitanshu owns SAP pricing and the contract
 
 ## Open decisions
