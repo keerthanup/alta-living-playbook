@@ -12,7 +12,7 @@ Five processes take Alta from "every monthly guest pays for themselves" to "comp
 | Hitanshu | Sales Head | Corporate pipeline, proposals, discounts up to 5%, HR relationships, payment escalations |
 | Shruti | CFO | Unit P&L, margin checks, agreements and billing setup, invoices, deposits, payouts, GST |
 | Harshita | Developer | Corporate portal, PMS and inventory data, company accounts, request logging |
-| Aditya Khurana | Growth (product manager at SAP) | Cost per direct booking: content, ads and community channels that bring direct and corporate leads. Intro to SAP HR |
+| Aditya Khurana | Growth (product manager at SAP) | Growth and LinkedIn: cost per direct booking, direct-booking offers, past-guest referrals, LinkedIn content, cohort intros that bring corporate leads to Hitanshu |
 | Housekeeping team | Ops staff | Setup, cleaning twice a week, inspections, move-out checks |
 
 ## House rules
@@ -459,14 +459,20 @@ A home has to pass this checklist before it's listed, whether it's an Alta home 
 
 ## 0 to 1: the first 4 weeks
 
-| Week | Keerthan | Hitanshu | Shruti | Harshita |
-|---|---|---|---|---|
-| 1 | Confirm which homes are Ready for Dec and Jan. Write the spec checklist | Build the lead list: past guests, cohort contacts, Yashaswini | Rate card and margin floor. Draft the corporate agreement | Portal v0: request form, inventory list |
-| 2 | Visit 2 partner providers | 10 discovery calls | Invoice and deposit templates, GST answer from the CA | Company accounts and HR logins |
-| 3 | Sign 1 partner, 2 owner homes | 3 proposals out | Unit P&L template for every live home | Link the portal to PMS availability |
-| 4 | Run the first corporate move-in end to end | First company signed | First monthly close | First company using the portal |
+| Week | Keerthan | Hitanshu | Shruti | Harshita | Aditya |
+|---|---|---|---|---|---|
+| 1 | Confirm which homes are Ready for Dec and Jan. Write the spec checklist | Build the lead list: past guests, cohort contacts, Yashaswini | Rate card and margin floor. Draft the corporate agreement | Portal v0: request form, inventory list | Lead-source tracker. Cohort intro emails (Uber, ANZ, Cisco, manufacturing) and SAP intro. LinkedIn plan |
+| 2 | Visit 2 partner providers | 10 discovery calls | Invoice and deposit templates, GST answer from the CA | Company accounts and HR logins | Direct-booking offer to every 28+ night Airbnb guest. Past-guest referral ask. First LinkedIn posts. Joins 2 discovery calls |
+| 3 | Sign 1 partner, 2 owner homes | 3 proposals out | Unit P&L template for every live home | Link the portal to PMS availability | First cost per direct booking by channel. Cut the worst channel, double the best |
+| 4 | Run the first corporate move-in end to end | First company signed | First monthly close | First company using the portal | Growth report at the Monday review: leads, cost per direct booking, direct share |
 
 **Goals for this cycle:** 10 flexi homes filled, 5 owner partnerships, 3 corporate partnerships.
+
+**Growth targets (Aditya, 5–8 hours a week):**
+- Cost per direct booking tracked by channel from week 2. Ceiling: Airbnb's fee on a monthly stay (about ₹6,000 on a ₹40k month, verify the actual fee)
+- About 10 qualified long-stay leads a week from direct channels and LinkedIn
+- Direct share of flexi bookings from about 9% to 30%+ **(proposed)**
+- 5 corporate intros handed to Hitanshu (SAP plus 4 cohort companies). Hitanshu owns SAP pricing and the contract
 
 ## Open decisions
 
