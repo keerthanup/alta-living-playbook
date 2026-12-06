@@ -39,7 +39,7 @@
       <bpmn:incoming>p3_f0</bpmn:incoming>
       <bpmn:outgoing>p3_f1</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:exclusiveGateway id="p3_g1" name="Qualified?">
+    <bpmn:exclusiveGateway id="p3_g1" name="2+ joiners a quarter?">
       <bpmn:incoming>p3_f1</bpmn:incoming>
       <bpmn:outgoing>p3_f2</bpmn:outgoing>
       <bpmn:outgoing>p3_f3</bpmn:outgoing>

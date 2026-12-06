@@ -225,7 +225,7 @@ flowchart LR
     direction LR
     s_sales(("Warm lead"))
     t1_sales["Discovery call: joiners, budget, payer, GST"]
-    g1_sales{"Qualified?"}
+    g1_sales{"2+ joiners a quarter?"}
     e0_sales((("Nurture monthly")))
     t2_sales["Send proposal and rate card"]
     g2_sales{"Discount above 5%?"}
@@ -267,7 +267,7 @@ flowchart LR
 | # | Who | Step | Output |
 |---|---|---|---|
 | 1 | Hitanshu | Discovery call: relocating joiners a month, cities they come from, budget, who pays, GST and invoicing needs | Call notes in CRM |
-| 2 | Hitanshu | Qualify. If it's not a fit, nurture monthly | Qualified / nurture |
+| 2 | Hitanshu | Qualify: 2+ relocating joiners a quarter. Below that, nurture monthly | Qualified / nurture |
 | 3 | Hitanshu | Send the proposal: rate card, payment model, deposit rule, 48-hour / 7-day promise, twice-weekly cleaning | Proposal |
 | 4 | Hitanshu | If the discount is above 5%, Shruti checks margin and Keerthan approves | Approved price |
 | 5 | Company HR | Review the proposal. If it's lost, log the reason | Accept / lost |
@@ -478,8 +478,7 @@ A home has to pass this checklist before it's listed, whether it's an Alta home 
 
 Answer these and I'll update the playbook and diagrams.
 
-1. **Qualified company:** what's the minimum? For example, 2+ relocating joiners a quarter.
-2. **Corporate rate card:** same as individuals, or a volume rate for 3+ homes?
-3. **Margin target:** what floor triggers a fix plan?
-4. **GST:** structure for company-pay invoices. Needs a CA.
-5. **Backup:** who runs ops when Keerthan is away?
+1. **Corporate rate card:** same as individuals, or a volume rate for 3+ homes?
+2. **Margin target:** what floor triggers a fix plan?
+3. **GST:** structure for company-pay invoices. Needs a CA.
+4. **Backup:** who runs ops when Keerthan is away?

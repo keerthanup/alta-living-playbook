@@ -72,7 +72,7 @@ PROCESSES = [
                 ("founder", "Keerthan (Founder)"), ("dev", "Harshita (Dev)")],
          nodes=[("s", "start", "sales", 0, 0, "Warm lead"),
                 ("t1", "task", "sales", 1, 0, "Discovery call: joiners, budget, payer, GST"),
-                ("g1", "xor", "sales", 2, 0, "Qualified?"),
+                ("g1", "xor", "sales", 2, 0, "2+ joiners a quarter?"),
                 ("e0", "end", "sales", 2, 1, "Nurture monthly"),
                 ("t2", "task", "sales", 3, 0, "Send proposal and rate card"),
                 ("g2", "xor", "sales", 4, 0, "Discount above 5%?"),
