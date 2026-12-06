@@ -12,6 +12,7 @@ Five processes take Alta from "every monthly guest pays for themselves" to "comp
 | Hitanshu | Sales Head | Corporate pipeline, proposals, discounts up to 5%, HR relationships, payment escalations |
 | Shruti | CFO | Unit P&L, margin checks, agreements and billing setup, invoices, deposits, payouts, GST |
 | Harshita | Developer | Corporate portal, PMS and inventory data, company accounts, request logging |
+| Aditya Khurana | Growth (product manager at SAP) | Cost per direct booking: content, ads and community channels that bring direct and corporate leads. Intro to SAP HR |
 | Housekeeping team | Ops staff | Setup, cleaning twice a week, inspections, move-out checks |
 
 ## House rules
@@ -476,5 +477,4 @@ Answer these and I'll update the playbook and diagrams.
 3. **Corporate rate card:** same as individuals, or a volume rate for 3+ homes?
 4. **Margin target:** what floor triggers a fix plan?
 5. **GST:** structure for company-pay invoices. Needs a CA.
-6. **Growth seat:** who owns cost per direct booking?
-7. **Backup:** who runs ops when Keerthan is away?
+6. **Backup:** who runs ops when Keerthan is away?

@@ -20,4 +20,4 @@ SOPs and BPMN process diagrams for running Alta Living's corporate flexi-housing
 2. Run `python3 tools/build.py`.
 3. Commit and push. The site updates in a minute or two.
 
-Team: Keerthan (Founder) · Hitanshu (Sales) · Shruti (CFO) · Harshita (Developer)
+Team: Keerthan (Founder) · Hitanshu (Sales) · Shruti (CFO) · Harshita (Developer) · Aditya Khurana (Growth)
