@@ -27,6 +27,7 @@ These apply to every corporate stay, whoever pays.
 - **Move-in promise:** 48 hours when a ready Alta or partner home exists. Otherwise quote a date within 7 days.
 - **Housekeeping:** twice a week for corporate guests.
 - **Price:** all-in monthly rate covering bills, Wi-Fi, housekeeping and maintenance. Electricity is included up to a cap (1BHK ₹1,000 non-AC / ₹1,500 AC; 2BHK ₹1,500 / ₹2,000; 3BHK ₹2,000 / ₹3,000).
+- **Corporate rate:** same list price as individuals (₹35–55k for a 1BHK). Up to 5% off for 3+ homes, which Hitanshu can approve. Deeper discounts follow the approval matrix.
 - **Partner homes:** Alta earns a commission on rent.
   - 10% base fee when the partner runs ops
   - 12.5% for premium buildings when the partner runs ops, set in negotiation with each partner
@@ -478,7 +479,6 @@ A home has to pass this checklist before it's listed, whether it's an Alta home 
 
 Answer these and I'll update the playbook and diagrams.
 
-1. **Corporate rate card:** same as individuals, or a volume rate for 3+ homes?
-2. **Margin target:** what floor triggers a fix plan?
-3. **GST:** structure for company-pay invoices. Needs a CA.
-4. **Backup:** who runs ops when Keerthan is away?
+1. **Margin target:** what floor triggers a fix plan?
+2. **GST:** structure for company-pay invoices. Needs a CA.
+3. **Backup:** who runs ops when Keerthan is away?
