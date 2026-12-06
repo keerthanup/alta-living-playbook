@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alta Living Corporate Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an operating manual for a four-person team, calm and exact, every owner and rule visible.
+   IDEA: the brand's own canvas: deep green field, one warm yellow slab, process sheets pinned below.
+   PICTURE: the system map of five SOPs on the green band, then a swimlane per SOP.
+   COLOUR and TYPE: Alta deep green #17352c, warm yellow #ffd84a for decisions and the 48h promise, white; Inter Tight + Inter.
+   LAYOUT: green first screen with title and map, section links, then rules, tables and swimlanes in one reading column. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0f1a16);--ink:light-dark(#14211c,#e9efe9);--muted:light-dark(#4b5a53,#a9b7af);
+ --green:#17352c;--line:light-dark(#d9e0dc,#2c3a34);--card:light-dark(#ffffff,#15231e);--gate:#ffd84a;
+ --flowlabel:light-dark(#7a5200,#ffd84a);--soft:light-dark(#f5f7f5,#14201b);
+ --lane-founder:light-dark(#e3efe9,#1d3a31);--lane-cfo:light-dark(#e8ecf8,#232c45);--lane-sales:light-dark(#fdf1d2,#3e3418);
+ --lane-dev:light-dark(#f0e6f6,#352640);--lane-hk:light-dark(#e6f2f4,#1d3539);--lane-ext:light-dark(#f4f2ee,#2a2925)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px);margin-top:.2em}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.hero{background:var(--green);color:#f3f7f4}
+.hero .in{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,60px) max(5vw,16px) clamp(20px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{color:#cfe0d6;font-size:17px;max-width:46ch;margin:0 0 14px}
+.hero .kpis{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hero .kpi{border:1px solid #3d6153;border-radius:10px;padding:8px 12px;font-size:14px;color:#e8f1ec}
+.hero .kpi b{display:block;font:700 22px "Inter Tight",sans-serif;color:#fff}
+.hero .kpi.y{background:var(--gate);border-color:var(--gate);color:#14211c}.hero .kpi.y b{color:#14211c}
+.map{color:#f3f7f4;--card:#1d4337;--gate:#ffd84a}.map svg{width:100%;height:auto;display:block}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);overflow-x:auto}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px;border-radius:999px;border:1px solid var(--line);min-height:44px;display:inline-flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft);outline:2px solid var(--green);outline-offset:1px}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+section.band{border-bottom:1px solid var(--line)}
+section.band:empty{display:none}
+p,li{max-width:72ch}ul,ol{padding-left:1.3em}li{margin:.25em 0}
+.prop{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--gate);color:#14211c;vertical-align:1px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0 22px}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 10px;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;width:2.5em;color:var(--muted)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+figure.proc{margin:8px 0 26px}
+.diag{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:10px;color:var(--ink)}
+.diag svg{display:block;color:var(--ink);height:auto;max-width:none}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.copies{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 14px Inter,sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--gate);outline-offset:2px}
+button.ok{background:var(--green);color:#fff;border-color:var(--green)}
+footer{padding:28px max(5vw,16px);color:var(--muted);font-size:14px;max-width:1240px;margin:0 auto}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td.n{width:auto;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--muted)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="hero"><div class="in">
+ <div>
+  <h1>Alta Living corporate playbook</h1>
+  <p>Five processes and four people. They take Alta from guests paying for themselves to companies paying for their people.</p>
+  <p>The promise to every company: a ready home within 48 hours when one exists, and a confirmed date within 7 days when it doesn't.</p>
+  <div class="kpis">
+   <div class="kpi y"><b>10</b>flexi homes filled</div>
+   <div class="kpi"><b>5</b>owner partnerships</div>
+   <div class="kpi"><b>3</b>corporate partnerships</div>
+  </div>
+ </div>
+ <figure class="map" style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-label="How the five SOPs connect: owner and partner homes become Ready inventory, signed companies request homes, stays generate rent, and rent flows back as owner payouts and partner commission." font-family="Inter, system-ui, sans-serif"><defs><marker id="arr-ov" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect x="10" y="40" width="170" height="74" rx="12" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.5"/><text x="24" y="70" font-size="15" font-weight="700" fill="currentColor">Owner homes</text><text x="24" y="92" font-size="12" fill="currentColor">SOP 1 · Keerthan</text><rect x="10" y="200" width="170" height="74" rx="12" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.5"/><text x="24" y="230" font-size="15" font-weight="700" fill="currentColor">Partner homes</text><text x="24" y="252" font-size="12" fill="currentColor">SOP 2 · Keerthan</text><rect x="250" y="120" width="170" height="74" rx="12" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.5"/><text x="264" y="150" font-size="15" font-weight="700" fill="currentColor">Ready homes</text><text x="264" y="172" font-size="12" fill="currentColor">PMS + portal · Harshita</text><rect x="490" y="10" width="170" height="74" rx="12" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.5"/><text x="504" y="40" font-size="15" font-weight="700" fill="currentColor">Signed companies</text><text x="504" y="62" font-size="12" fill="currentColor">SOP 3 · Hitanshu</text><rect x="490" y="150" width="170" height="74" rx="12" style="fill:var(--gate,#ffd84a)" stroke="currentColor" stroke-width="1.5"/><text x="504" y="180" font-size="15" font-weight="700" fill="#14211c">Corporate stays</text><text x="504" y="202" font-size="12" fill="#14211c">SOP 4 · 48h move-in</text><rect x="720" y="150" width="170" height="74" rx="12" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.5"/><text x="734" y="180" font-size="15" font-weight="700" fill="currentColor">Money cycle</text><text x="734" y="202" font-size="12" fill="currentColor">SOP 5 · Shruti</text><polyline points="180,77 215,77 215,157 245,157" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arr-ov)"/><polyline points="180,237 215,237 215,157 245,157" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arr-ov)"/><text x="110" y="175" font-size="12" text-anchor="middle" fill="currentColor" font-style="italic">set up and list</text><polyline points="420,157 455,157 455,187 485,187" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arr-ov)"/><text x="453" y="140" font-size="12" text-anchor="middle" fill="currentColor" font-style="italic">allocate</text><polyline points="575,84 575,145" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arr-ov)"/><text x="582" y="120" font-size="12" text-anchor="start" fill="currentColor" font-style="italic">request a home</text><polyline points="660,187 715,187" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arr-ov)"/><text x="688" y="178" font-size="12" text-anchor="middle" fill="currentColor" font-style="italic">rent</text><polyline points="805,224 805,312 95,312 95,279" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arr-ov)"/><text x="450" y="330" font-size="12" text-anchor="middle" fill="currentColor" font-style="italic">owner payouts on the 10th, partner commission</text></svg></figure>
+</div></header>
+<nav class="scroll" aria-label="Sections"><a href="#house-rules">Rules</a><a href="#approval-matrix">Approvals</a><a href="#monthly-calendar">Calendar</a><a href="#sop-1-owner-home-to-live-flexi-home">SOP 1 Owner homes</a><a href="#sop-2-partner-serviced-apartment-homes">SOP 2 Partners</a><a href="#sop-3-corporate-sales-lead-to-live-company">SOP 3 Sales</a><a href="#sop-4-corporate-stay-request-to-move-out">SOP 4 Stays</a><a href="#sop-5-monthly-money-cycle">SOP 5 Money</a><a href="#home-standard-spec">Home spec</a><a href="#0-to-1-the-first-4-weeks">First 4 weeks</a><a href="#open-decisions">Open decisions</a></nav>
+<main><section class="band" id="intro"><p>Draft v0.1 · 6 Dec 2026 · Owner: Keerthan</p>
+<p>Five processes take Alta from &quot;every monthly guest pays for themselves&quot; to &quot;companies pay for their people.&quot; Each has an owner, a trigger, a finish line and a diagram. Values marked <strong><span class="prop">proposed</span></strong> are my defaults. Confirm or change them in the Open decisions list at the end.</p>
+</section><section class="band" id="team-and-roles"><h2>Team and roles</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Person</th><th>Role</th><th>Owns in this playbook</th></tr></thead><tbody><tr><td>Keerthan</td><td>Founder</td><td>Supply (owners and partners), day-to-day ops until the ops manager joins, final approvals</td></tr><tr><td>Hitanshu</td><td>Sales Head</td><td>Corporate pipeline, proposals, discounts up to 5%, HR relationships, payment escalations</td></tr><tr><td>Shruti</td><td>CFO</td><td>Unit P&amp;L, margin checks, agreements and billing setup, invoices, deposits, payouts, GST</td></tr><tr><td>Harshita</td><td>Developer</td><td>Corporate portal, PMS and inventory data, company accounts, request logging</td></tr><tr><td>Housekeeping team</td><td>Ops staff</td><td>Setup, cleaning twice a week, inspections, move-out checks</td></tr></tbody></table></div>
+</section><section class="band" id="house-rules"><h2>House rules</h2>
+<p>These apply to every corporate stay, whoever pays.</p>
+<ul><li><strong>Deposit:</strong> 1 month for stays of 1 or 2 months. 2 months for stays of 3 months or more.</li><li><strong>Payment:</strong> monthly in advance, plus the deposit before move-in.</li><li><strong>Who pays:</strong> set per company when the deal is signed.<ul><li><em>Company-pay:</em> the company signs with Alta. Alta invoices the company monthly with GST.</li><li><em>Employee-pay:</em> the company refers. The employee signs with Alta and pays, and the company may reimburse them.</li></ul></li><li><strong>Move-in promise:</strong> 48 hours when a ready Alta or partner home exists. Otherwise quote a date within 7 days.</li><li><strong>Housekeeping:</strong> twice a week for corporate guests.</li><li><strong>Price:</strong> all-in monthly rate covering bills, Wi-Fi, housekeeping and maintenance. Electricity is included up to a cap (1BHK ₹1,000 non-AC / ₹1,500 AC; 2BHK ₹1,500 / ₹2,000; 3BHK ₹2,000 / ₹3,000).</li><li><strong>Partner homes:</strong> Alta earns a commission on rent.<ul><li>10% base fee when the partner runs ops</li><li>12.5% for premium buildings when the partner runs ops, set in negotiation with each partner</li><li>22% when Alta runs ops</li><li>The partner runs ops only if it passes Alta&#x27;s standard audit. Otherwise Alta runs ops at 22%.</li></ul></li><li><strong>Supply:</strong> Alta runs ops in every Alta home. One unit at a time, converted as long-term tenants leave.</li></ul>
+</section><section class="band" id="approval-matrix"><h2>Approval matrix</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Decision</th><th>Proposes</th><th>Checks</th><th>Approves</th></tr></thead><tbody><tr><td>Corporate discount up to 5%</td><td>Hitanshu</td><td>Nobody</td><td>Hitanshu</td></tr><tr><td>Corporate discount above 5%</td><td>Hitanshu</td><td>Shruti (margin stays above target)</td><td>Keerthan</td></tr><tr><td>New owner home</td><td>Keerthan</td><td>Shruti (unit P&amp;L forecast)</td><td>Keerthan</td></tr><tr><td>New partner provider</td><td>Keerthan</td><td>Shruti (commission and margin)</td><td>Keerthan</td></tr><tr><td>Partner runs its own ops</td><td>Keerthan</td><td>Keerthan&#x27;s audit</td><td>Keerthan</td></tr><tr><td>Deposit deduction</td><td>Housekeeping (photos)</td><td>Shruti</td><td>Keerthan if above ₹5,000 <strong><span class="prop">proposed</span></strong></td></tr><tr><td>Unit below margin target</td><td>Shruti</td><td>Keerthan</td><td>Keerthan (fix price or cost, or exit the unit)</td></tr></tbody></table></div>
+</section><section class="band" id="monthly-calendar"><h2>Monthly calendar</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>What</th><th>Owner</th></tr></thead><tbody><tr><td>25th</td><td>Raise rent invoices for the next month</td><td>Shruti</td></tr><tr><td class="n">1st</td><td>Rent due from payers</td><td>Shruti</td></tr><tr><td class="n">5th</td><td>Pay housekeeping salaries</td><td>Shruti</td></tr><tr><td class="n">7th</td><td>Chase unpaid invoices. Escalate to HR</td><td>Hitanshu</td></tr><tr><td>10th</td><td>Owner payout statements and transfers. Settle partner commissions</td><td>Shruti, Keerthan reviews</td></tr><tr><td>19th and 26th</td><td>Rent on leased units (515 F2, NC 254)</td><td>Shruti</td></tr><tr><td>Last working day</td><td>Unit P&amp;L, GST filing, month closed</td><td>Shruti</td></tr><tr><td>Every Monday</td><td>Pipeline review: homes ready, requests, deals</td><td>Keerthan, Hitanshu, Shruti, Harshita</td></tr></tbody></table></div>
+</section><section class="band" id="sop-1-owner-home-to-live-flexi-home"><h2>SOP 1: Owner home to live flexi home</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Owner</th><th>Trigger</th><th>Done when</th><th>Target time</th></tr></thead><tbody><tr><td>Keerthan</td><td>A managed long-term home frees up, or a new owner lead comes in</td><td>Home is listed as Ready in the PMS and portal, and its unit ledger is open</td><td>15–30 days from signing</td></tr></tbody></table></div>
+<figure class="proc"><div class="scroll diag"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2162 784" width="2162" height="784" role="img" aria-label="SOP 1: Owner home to live flexi home: swimlane process diagram" font-family="Inter, system-ui, sans-serif" color="#14211c"><defs><marker id="arr-p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect x="0.5" y="0.5" width="2161" height="783" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-opacity=".5"/><text transform="translate(19,392) rotate(-90)" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">Alta Living</text><rect x="30" y="0.5" width="34" height="111" style="fill:var(--lane-ext,#f4f2ee)"/><rect x="64" y="0.5" width="2098" height="111" style="fill:var(--lane-ext,#f4f2ee)" fill-opacity=".35"/><line x1="30" y1="112.0" x2="2162" y2="112.0" stroke="currentColor" stroke-opacity=".35"/><text transform="translate(51,56) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Owner</text><rect x="30" y="112.5" width="34" height="223" style="fill:var(--lane-founder,#e3efe9)"/><rect x="64" y="112.5" width="2098" height="223" style="fill:var(--lane-founder,#e3efe9)" fill-opacity=".35"/><line x1="30" y1="336.0" x2="2162" y2="336.0" stroke="currentColor" stroke-opacity=".35"/><text transform="translate(51,224) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Keerthan (Founder)</text><rect x="30" y="336.5" width="34" height="223" style="fill:var(--lane-cfo,#e8ecf8)"/><rect x="64" y="336.5" width="2098" height="223" style="fill:var(--lane-cfo,#e8ecf8)" fill-opacity=".35"/><line x1="30" y1="560.0" x2="2162" y2="560.0" stroke="currentColor" stroke-opacity=".35"/><text transform="translate(51,448) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Shruti (CFO)</text><rect x="30" y="560.5" width="34" height="111" style="fill:var(--lane-hk,#e6f2f4)"/><rect x="64" y="560.5" width="2098" height="111" style="fill:var(--lane-hk,#e6f2f4)" fill-opacity=".35"/><line x1="30" y1="672.0" x2="2162" y2="672.0" stroke="currentColor" stroke-opacity=".35"/><text transform="translate(51,616) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Housekeeping</text><rect x="30" y="672.5" width="34" height="111" style="fill:var(--lane-dev,#f0e6f6)"/><rect x="64" y="672.5" width="2098" height="111" style="fill:var(--lane-dev,#f0e6f6)" fill-opacity=".35"/><line x1="30" y1="784.0" x2="2162" y2="784.0" stroke="currentColor" stroke-opacity=".35"/><text transform="translate(51,728) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Harshita (Dev)</text><line x1="30" y1="0" x2="30" y2="784" stroke="currentColor" stroke-opacity=".5"/><polyline points="169.0,168.0 248.0,168.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p1)"/><polyline points="376.0,168.0 449.0,168.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p1)"/><polyline points="472.0,191.0 472.0,263.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p1)"/><text x="478" y="205" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">No</text><polyline points="495.0,168.0 552.0,168.0 552.0,392.0 568.0,392.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p1)"/><text x="501" y="161" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">Yes</text><polyline points="696.0,392.0 769.0,392.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p1)"/><polyline points="792.0,415.0 792.0,487.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p1)"/><text x="798" y="429" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">No</text><polyline points="815.0,392.0 872.0,392.0 872.0,168.0 888.0,168.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p1)"/><text x="821" y="385" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">Yes</text><polyline points="1016.0,168.0 1032.0,168.0 1032.0,56.0 1048.0,56.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p1)"/><polyline points="1176.0,56.0 1192.0,56.0 1192.0,616.0 1208.0,616.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p1)"/><polyline points="1336.0,616.0 1352.0,616.0 1352.0,168.0 1368.0,168.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p1)"/><polyline points="1496.0,168.0 1569.0,168.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p1)"/><polyline points="1592.0,191.0 1592.0,660.0 1272.0,660.0 1272.0,647.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p1)"/><text x="1598" y="205" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">No: fix list</text><polyline points="1615.0,168.0 1672.0,168.0 1672.0,728.0 1688.0,728.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p1)"/><text x="1621" y="161" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">Yes</text><polyline points="1816.0,728.0 1832.0,728.0 1832.0,392.0 1848.0,392.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p1)"/><polyline points="1976.0,392.0 2055.0,392.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p1)"/><circle cx="152.0" cy="168.0" r="17" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.6"/><text x="152" y="200.0" font-size="11" text-anchor="middle" fill="currentColor">Home frees up or</text><text x="152" y="213.0" font-size="11" text-anchor="middle" fill="currentColor">owner lead</text><rect x="248" y="137" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="312" y="165.0" font-size="11.5" text-anchor="middle" fill="currentColor">Site visit, score</text><text x="312" y="179.0" font-size="11.5" text-anchor="middle" fill="currentColor">vs home spec</text><polygon points="472.0,145.0 495.0,168.0 472.0,191.0 449.0,168.0" style="fill:var(--gate,#ffd84a)" stroke="currentColor" stroke-width="1.4"/><path d="M466.0,162.0 L478.0,174.0 M478.0,162.0 L466.0,174.0" stroke="#14211c" stroke-width="2.4"/><text x="472" y="137.0" font-size="11" text-anchor="middle" font-weight="600" fill="currentColor">Meets spec?</text><circle cx="472.0" cy="280.0" r="17" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="3.2"/><text x="472" y="312.0" font-size="11" text-anchor="middle" fill="currentColor">Decline, keep long-</text><text x="472" y="325.0" font-size="11" text-anchor="middle" fill="currentColor">term</text><rect x="568" y="361" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="632" y="396.0" font-size="11.5" text-anchor="middle" fill="currentColor">Forecast unit P&amp;L</text><polygon points="792.0,369.0 815.0,392.0 792.0,415.0 769.0,392.0" style="fill:var(--gate,#ffd84a)" stroke="currentColor" stroke-width="1.4"/><path d="M786.0,386.0 L798.0,398.0 M798.0,386.0 L786.0,398.0" stroke="#14211c" stroke-width="2.4"/><text x="792" y="348.0" font-size="11" text-anchor="middle" font-weight="600" fill="currentColor">Margin above</text><text x="792" y="361.0" font-size="11" text-anchor="middle" font-weight="600" fill="currentColor">target?</text><circle cx="792.0" cy="504.0" r="17" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="3.2"/><text x="792" y="536.0" font-size="11" text-anchor="middle" fill="currentColor">Decline or</text><text x="792" y="549.0" font-size="11" text-anchor="middle" fill="currentColor">renegotiate</text><rect x="888" y="137" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="952" y="165.0" font-size="11.5" text-anchor="middle" fill="currentColor">Sign management</text><text x="952" y="179.0" font-size="11.5" text-anchor="middle" fill="currentColor">agreement</text><rect x="1048" y="25" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1112" y="53.0" font-size="11.5" text-anchor="middle" fill="currentColor">Fund setup (~₹2L</text><text x="1112" y="67.0" font-size="11.5" text-anchor="middle" fill="currentColor">per 1BHK)</text><rect x="1208" y="585" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1272" y="606.0" font-size="11.5" text-anchor="middle" fill="currentColor">Furnish to kit,</text><text x="1272" y="620.0" font-size="11.5" text-anchor="middle" fill="currentColor">deep clean, fit</text><text x="1272" y="634.0" font-size="11.5" text-anchor="middle" fill="currentColor">smart lock</text><rect x="1368" y="137" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1432" y="165.0" font-size="11.5" text-anchor="middle" fill="currentColor">QA inspection with</text><text x="1432" y="179.0" font-size="11.5" text-anchor="middle" fill="currentColor">photos</text><polygon points="1592.0,145.0 1615.0,168.0 1592.0,191.0 1569.0,168.0" style="fill:var(--gate,#ffd84a)" stroke="currentColor" stroke-width="1.4"/><path d="M1586.0,162.0 L1598.0,174.0 M1598.0,162.0 L1586.0,174.0" stroke="#14211c" stroke-width="2.4"/><text x="1592" y="137.0" font-size="11" text-anchor="middle" font-weight="600" fill="currentColor">Passes QA?</text><rect x="1688" y="697" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1752" y="725.0" font-size="11.5" text-anchor="middle" fill="currentColor">List as Ready in</text><text x="1752" y="739.0" font-size="11.5" text-anchor="middle" fill="currentColor">PMS and portal</text><rect x="1848" y="361" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1912" y="389.0" font-size="11.5" text-anchor="middle" fill="currentColor">Open unit ledger</text><text x="1912" y="403.0" font-size="11.5" text-anchor="middle" fill="currentColor">and payout setup</text><circle cx="2072.0" cy="392.0" r="17" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="3.2"/><text x="2072" y="424.0" font-size="11" text-anchor="middle" fill="currentColor">Home live</text></svg></div><figcaption>SOP 1: Owner home to live flexi home. Swimlanes show who does each step; yellow diamonds are decisions. Scroll sideways on small screens.<span class="copies"><button type="button" data-copy="bpmn-p1">Copy BPMN XML</button><button type="button" data-copy="mmd-p1">Copy Mermaid</button></span></figcaption></figure><script type="text/plain" id="bpmn-p1">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;bpmn:definitions xmlns:bpmn=&quot;http://www.omg.org/spec/BPMN/20100524/MODEL&quot; xmlns:bpmndi=&quot;http://www.omg.org/spec/BPMN/20100524/DI&quot; xmlns:dc=&quot;http://www.omg.org/spec/DD/20100524/DC&quot; xmlns:di=&quot;http://www.omg.org/spec/DD/20100524/DI&quot; id=&quot;defs_p1&quot; targetNamespace=&quot;https://altaliving.in/bpmn&quot; exporter=&quot;Alta Living playbook builder&quot; exporterVersion=&quot;0.1&quot;&gt;
+  &lt;bpmn:collaboration id=&quot;p1_collab&quot;&gt;
+    &lt;bpmn:participant id=&quot;p1_pool&quot; name=&quot;SOP 1: Owner home to live flexi home&quot; processRef=&quot;p1_process&quot; /&gt;
+  &lt;/bpmn:collaboration&gt;
+  &lt;bpmn:process id=&quot;p1_process&quot; name=&quot;SOP 1: Owner home to live flexi home&quot; isExecutable=&quot;false&quot;&gt;
+    &lt;bpmn:laneSet id=&quot;p1_lanes&quot;&gt;
+      &lt;bpmn:lane id=&quot;p1_lane_owner&quot; name=&quot;Owner&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;p1_t4&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;p1_lane_founder&quot; name=&quot;Keerthan (Founder)&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;p1_s&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p1_t1&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p1_g1&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p1_e0&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p1_t3&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p1_t6&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p1_g3&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;p1_lane_cfo&quot; name=&quot;Shruti (CFO)&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;p1_t2&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p1_g2&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p1_e1&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p1_t8&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p1_e&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;p1_lane_hk&quot; name=&quot;Housekeeping&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;p1_t5&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;p1_lane_dev&quot; name=&quot;Harshita (Dev)&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;p1_t7&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+    &lt;/bpmn:laneSet&gt;
+    &lt;bpmn:startEvent id=&quot;p1_s&quot; name=&quot;Home frees up or owner lead&quot;&gt;
+      &lt;bpmn:outgoing&gt;p1_f0&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:startEvent&gt;
+    &lt;bpmn:task id=&quot;p1_t1&quot; name=&quot;Site visit, score vs home spec&quot;&gt;
+      &lt;bpmn:incoming&gt;p1_f0&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p1_f1&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;p1_g1&quot; name=&quot;Meets spec?&quot;&gt;
+      &lt;bpmn:incoming&gt;p1_f1&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p1_f2&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;p1_f3&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:exclusiveGateway&gt;
+    &lt;bpmn:endEvent id=&quot;p1_e0&quot; name=&quot;Decline, keep long-term&quot;&gt;
+      &lt;bpmn:incoming&gt;p1_f2&lt;/bpmn:incoming&gt;
+    &lt;/bpmn:endEvent&gt;
+    &lt;bpmn:task id=&quot;p1_t2&quot; name=&quot;Forecast unit P&amp;amp;L&quot;&gt;
+      &lt;bpmn:incoming&gt;p1_f3&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p1_f4&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;p1_g2&quot; name=&quot;Margin above target?&quot;&gt;
+      &lt;bpmn:incoming&gt;p1_f4&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p1_f5&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;p1_f6&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:exclusiveGateway&gt;
+    &lt;bpmn:endEvent id=&quot;p1_e1&quot; name=&quot;Decline or renegotiate&quot;&gt;
+      &lt;bpmn:incoming&gt;p1_f5&lt;/bpmn:incoming&gt;
+    &lt;/bpmn:endEvent&gt;
+    &lt;bpmn:task id=&quot;p1_t3&quot; name=&quot;Sign management agreement&quot;&gt;
+      &lt;bpmn:incoming&gt;p1_f6&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p1_f7&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p1_t4&quot; name=&quot;Fund setup (~₹2L per 1BHK)&quot;&gt;
+      &lt;bpmn:incoming&gt;p1_f7&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p1_f8&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p1_t5&quot; name=&quot;Furnish to kit, deep clean, fit smart lock&quot;&gt;
+      &lt;bpmn:incoming&gt;p1_f8&lt;/bpmn:incoming&gt;
+      &lt;bpmn:incoming&gt;p1_f11&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p1_f9&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p1_t6&quot; name=&quot;QA inspection with photos&quot;&gt;
+      &lt;bpmn:incoming&gt;p1_f9&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p1_f10&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;p1_g3&quot; name=&quot;Passes QA?&quot;&gt;
+      &lt;bpmn:incoming&gt;p1_f10&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p1_f11&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;p1_f12&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:exclusiveGateway&gt;
+    &lt;bpmn:task id=&quot;p1_t7&quot; name=&quot;List as Ready in PMS and portal&quot;&gt;
+      &lt;bpmn:incoming&gt;p1_f12&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p1_f13&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p1_t8&quot; name=&quot;Open unit ledger and payout setup&quot;&gt;
+      &lt;bpmn:incoming&gt;p1_f13&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p1_f14&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:endEvent id=&quot;p1_e&quot; name=&quot;Home live&quot;&gt;
+      &lt;bpmn:incoming&gt;p1_f14&lt;/bpmn:incoming&gt;
+    &lt;/bpmn:endEvent&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p1_f0&quot; sourceRef=&quot;p1_s&quot; targetRef=&quot;p1_t1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p1_f1&quot; sourceRef=&quot;p1_t1&quot; targetRef=&quot;p1_g1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p1_f2&quot; name=&quot;No&quot; sourceRef=&quot;p1_g1&quot; targetRef=&quot;p1_e0&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p1_f3&quot; name=&quot;Yes&quot; sourceRef=&quot;p1_g1&quot; targetRef=&quot;p1_t2&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p1_f4&quot; sourceRef=&quot;p1_t2&quot; targetRef=&quot;p1_g2&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p1_f5&quot; name=&quot;No&quot; sourceRef=&quot;p1_g2&quot; targetRef=&quot;p1_e1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p1_f6&quot; name=&quot;Yes&quot; sourceRef=&quot;p1_g2&quot; targetRef=&quot;p1_t3&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p1_f7&quot; sourceRef=&quot;p1_t3&quot; targetRef=&quot;p1_t4&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p1_f8&quot; sourceRef=&quot;p1_t4&quot; targetRef=&quot;p1_t5&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p1_f9&quot; sourceRef=&quot;p1_t5&quot; targetRef=&quot;p1_t6&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p1_f10&quot; sourceRef=&quot;p1_t6&quot; targetRef=&quot;p1_g3&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p1_f11&quot; name=&quot;No: fix list&quot; sourceRef=&quot;p1_g3&quot; targetRef=&quot;p1_t5&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p1_f12&quot; name=&quot;Yes&quot; sourceRef=&quot;p1_g3&quot; targetRef=&quot;p1_t7&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p1_f13&quot; sourceRef=&quot;p1_t7&quot; targetRef=&quot;p1_t8&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p1_f14&quot; sourceRef=&quot;p1_t8&quot; targetRef=&quot;p1_e&quot; /&gt;
+  &lt;/bpmn:process&gt;
+  &lt;bpmndi:BPMNDiagram id=&quot;p1_diagram&quot;&gt;&lt;bpmndi:BPMNPlane id=&quot;p1_plane&quot; bpmnElement=&quot;p1_collab&quot;&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p1_pool_di&quot; bpmnElement=&quot;p1_pool&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;0&quot; y=&quot;0&quot; width=&quot;2162&quot; height=&quot;784&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p1_lane_owner_di&quot; bpmnElement=&quot;p1_lane_owner&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;0&quot; width=&quot;2132&quot; height=&quot;112&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p1_lane_founder_di&quot; bpmnElement=&quot;p1_lane_founder&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;112&quot; width=&quot;2132&quot; height=&quot;224&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p1_lane_cfo_di&quot; bpmnElement=&quot;p1_lane_cfo&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;336&quot; width=&quot;2132&quot; height=&quot;224&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p1_lane_hk_di&quot; bpmnElement=&quot;p1_lane_hk&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;560&quot; width=&quot;2132&quot; height=&quot;112&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p1_lane_dev_di&quot; bpmnElement=&quot;p1_lane_dev&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;672&quot; width=&quot;2132&quot; height=&quot;112&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p1_s_di&quot; bpmnElement=&quot;p1_s&quot;&gt;&lt;dc:Bounds x=&quot;135&quot; y=&quot;151&quot; width=&quot;34&quot; height=&quot;34&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p1_t1_di&quot; bpmnElement=&quot;p1_t1&quot;&gt;&lt;dc:Bounds x=&quot;248&quot; y=&quot;137&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p1_g1_di&quot; bpmnElement=&quot;p1_g1&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;449&quot; y=&quot;145&quot; width=&quot;46&quot; height=&quot;46&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p1_e0_di&quot; bpmnElement=&quot;p1_e0&quot;&gt;&lt;dc:Bounds x=&quot;455&quot; y=&quot;263&quot; width=&quot;34&quot; height=&quot;34&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p1_t2_di&quot; bpmnElement=&quot;p1_t2&quot;&gt;&lt;dc:Bounds x=&quot;568&quot; y=&quot;361&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p1_g2_di&quot; bpmnElement=&quot;p1_g2&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;769&quot; y=&quot;369&quot; width=&quot;46&quot; height=&quot;46&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p1_e1_di&quot; bpmnElement=&quot;p1_e1&quot;&gt;&lt;dc:Bounds x=&quot;775&quot; y=&quot;487&quot; width=&quot;34&quot; height=&quot;34&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p1_t3_di&quot; bpmnElement=&quot;p1_t3&quot;&gt;&lt;dc:Bounds x=&quot;888&quot; y=&quot;137&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p1_t4_di&quot; bpmnElement=&quot;p1_t4&quot;&gt;&lt;dc:Bounds x=&quot;1048&quot; y=&quot;25&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p1_t5_di&quot; bpmnElement=&quot;p1_t5&quot;&gt;&lt;dc:Bounds x=&quot;1208&quot; y=&quot;585&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p1_t6_di&quot; bpmnElement=&quot;p1_t6&quot;&gt;&lt;dc:Bounds x=&quot;1368&quot; y=&quot;137&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p1_g3_di&quot; bpmnElement=&quot;p1_g3&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;1569&quot; y=&quot;145&quot; width=&quot;46&quot; height=&quot;46&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p1_t7_di&quot; bpmnElement=&quot;p1_t7&quot;&gt;&lt;dc:Bounds x=&quot;1688&quot; y=&quot;697&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p1_t8_di&quot; bpmnElement=&quot;p1_t8&quot;&gt;&lt;dc:Bounds x=&quot;1848&quot; y=&quot;361&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p1_e_di&quot; bpmnElement=&quot;p1_e&quot;&gt;&lt;dc:Bounds x=&quot;2055&quot; y=&quot;375&quot; width=&quot;34&quot; height=&quot;34&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p1_f0_di&quot; bpmnElement=&quot;p1_f0&quot;&gt;&lt;di:waypoint x=&quot;169&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;248&quot; y=&quot;168&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p1_f1_di&quot; bpmnElement=&quot;p1_f1&quot;&gt;&lt;di:waypoint x=&quot;376&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;449&quot; y=&quot;168&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p1_f2_di&quot; bpmnElement=&quot;p1_f2&quot;&gt;&lt;di:waypoint x=&quot;472&quot; y=&quot;191&quot; /&gt;&lt;di:waypoint x=&quot;472&quot; y=&quot;263&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p1_f3_di&quot; bpmnElement=&quot;p1_f3&quot;&gt;&lt;di:waypoint x=&quot;495&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;552&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;552&quot; y=&quot;392&quot; /&gt;&lt;di:waypoint x=&quot;568&quot; y=&quot;392&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p1_f4_di&quot; bpmnElement=&quot;p1_f4&quot;&gt;&lt;di:waypoint x=&quot;696&quot; y=&quot;392&quot; /&gt;&lt;di:waypoint x=&quot;769&quot; y=&quot;392&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p1_f5_di&quot; bpmnElement=&quot;p1_f5&quot;&gt;&lt;di:waypoint x=&quot;792&quot; y=&quot;415&quot; /&gt;&lt;di:waypoint x=&quot;792&quot; y=&quot;487&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p1_f6_di&quot; bpmnElement=&quot;p1_f6&quot;&gt;&lt;di:waypoint x=&quot;815&quot; y=&quot;392&quot; /&gt;&lt;di:waypoint x=&quot;872&quot; y=&quot;392&quot; /&gt;&lt;di:waypoint x=&quot;872&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;888&quot; y=&quot;168&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p1_f7_di&quot; bpmnElement=&quot;p1_f7&quot;&gt;&lt;di:waypoint x=&quot;1016&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;1032&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;1032&quot; y=&quot;56&quot; /&gt;&lt;di:waypoint x=&quot;1048&quot; y=&quot;56&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p1_f8_di&quot; bpmnElement=&quot;p1_f8&quot;&gt;&lt;di:waypoint x=&quot;1176&quot; y=&quot;56&quot; /&gt;&lt;di:waypoint x=&quot;1192&quot; y=&quot;56&quot; /&gt;&lt;di:waypoint x=&quot;1192&quot; y=&quot;616&quot; /&gt;&lt;di:waypoint x=&quot;1208&quot; y=&quot;616&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p1_f9_di&quot; bpmnElement=&quot;p1_f9&quot;&gt;&lt;di:waypoint x=&quot;1336&quot; y=&quot;616&quot; /&gt;&lt;di:waypoint x=&quot;1352&quot; y=&quot;616&quot; /&gt;&lt;di:waypoint x=&quot;1352&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;1368&quot; y=&quot;168&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p1_f10_di&quot; bpmnElement=&quot;p1_f10&quot;&gt;&lt;di:waypoint x=&quot;1496&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;1569&quot; y=&quot;168&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p1_f11_di&quot; bpmnElement=&quot;p1_f11&quot;&gt;&lt;di:waypoint x=&quot;1592&quot; y=&quot;191&quot; /&gt;&lt;di:waypoint x=&quot;1592&quot; y=&quot;660&quot; /&gt;&lt;di:waypoint x=&quot;1272&quot; y=&quot;660&quot; /&gt;&lt;di:waypoint x=&quot;1272&quot; y=&quot;647&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p1_f12_di&quot; bpmnElement=&quot;p1_f12&quot;&gt;&lt;di:waypoint x=&quot;1615&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;1672&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;1672&quot; y=&quot;728&quot; /&gt;&lt;di:waypoint x=&quot;1688&quot; y=&quot;728&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p1_f13_di&quot; bpmnElement=&quot;p1_f13&quot;&gt;&lt;di:waypoint x=&quot;1816&quot; y=&quot;728&quot; /&gt;&lt;di:waypoint x=&quot;1832&quot; y=&quot;728&quot; /&gt;&lt;di:waypoint x=&quot;1832&quot; y=&quot;392&quot; /&gt;&lt;di:waypoint x=&quot;1848&quot; y=&quot;392&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p1_f14_di&quot; bpmnElement=&quot;p1_f14&quot;&gt;&lt;di:waypoint x=&quot;1976&quot; y=&quot;392&quot; /&gt;&lt;di:waypoint x=&quot;2055&quot; y=&quot;392&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+  &lt;/bpmndi:BPMNPlane&gt;&lt;/bpmndi:BPMNDiagram&gt;
+&lt;/bpmn:definitions&gt;
+</script><script type="text/plain" id="mmd-p1">flowchart LR
+  subgraph owner[&quot;Owner&quot;]
+    direction LR
+    t4_owner[&quot;Fund setup (~₹2L per 1BHK)&quot;]
+  end
+  subgraph founder[&quot;Keerthan (Founder)&quot;]
+    direction LR
+    s_founder((&quot;Home frees up or owner lead&quot;))
+    t1_founder[&quot;Site visit, score vs home spec&quot;]
+    g1_founder{&quot;Meets spec?&quot;}
+    e0_founder(((&quot;Decline, keep long-term&quot;)))
+    t3_founder[&quot;Sign management agreement&quot;]
+    t6_founder[&quot;QA inspection with photos&quot;]
+    g3_founder{&quot;Passes QA?&quot;}
+  end
+  subgraph cfo[&quot;Shruti (CFO)&quot;]
+    direction LR
+    t2_cfo[&quot;Forecast unit P&amp;L&quot;]
+    g2_cfo{&quot;Margin above target?&quot;}
+    e1_cfo(((&quot;Decline or renegotiate&quot;)))
+    t8_cfo[&quot;Open unit ledger and payout setup&quot;]
+    e_cfo(((&quot;Home live&quot;)))
+  end
+  subgraph hk[&quot;Housekeeping&quot;]
+    direction LR
+    t5_hk[&quot;Furnish to kit, deep clean, fit smart lock&quot;]
+  end
+  subgraph dev[&quot;Harshita (Dev)&quot;]
+    direction LR
+    t7_dev[&quot;List as Ready in PMS and portal&quot;]
+  end
+  s_founder --&gt; t1_founder
+  t1_founder --&gt; g1_founder
+  g1_founder --&gt;|No| e0_founder
+  g1_founder --&gt;|Yes| t2_cfo
+  t2_cfo --&gt; g2_cfo
+  g2_cfo --&gt;|No| e1_cfo
+  g2_cfo --&gt;|Yes| t3_founder
+  t3_founder --&gt; t4_owner
+  t4_owner --&gt; t5_hk
+  t5_hk --&gt; t6_founder
+  t6_founder --&gt; g3_founder
+  g3_founder --&gt;|No: fix list| t5_hk
+  g3_founder --&gt;|Yes| t7_dev
+  t7_dev --&gt; t8_cfo
+  t8_cfo --&gt; e_cfo</script>
+<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Who</th><th>Step</th><th>Output</th></tr></thead><tbody><tr><td class="n">1</td><td>Keerthan</td><td>Visit the home and score it against the Home standard spec below</td><td>Spec score, photos</td></tr><tr><td class="n">2</td><td>Keerthan</td><td>If it fails the spec, decline and keep it long-term</td><td>Reason logged</td></tr><tr><td class="n">3</td><td>Shruti</td><td>Forecast unit P&amp;L: rent, setup cost, running cost, owner return, Alta share</td><td>One-page forecast</td></tr><tr><td class="n">4</td><td>Shruti</td><td>If margin is below target, decline or send it back to Keerthan to renegotiate</td><td>Go / no-go</td></tr><tr><td class="n">5</td><td>Keerthan</td><td>Sign the management agreement: 3 years in renewing 11-month terms, 6-month lock-in, 30-day exit after that</td><td>Signed agreement</td></tr><tr><td class="n">6</td><td>Owner</td><td>Fund setup: about ₹2L for a 1BHK, +₹50k per extra bedroom</td><td>Funds received</td></tr><tr><td class="n">7</td><td>Housekeeping</td><td>Furnish to the standard kit, deep clean, fit the smart lock</td><td>Home set up</td></tr><tr><td class="n">8</td><td>Keerthan</td><td>QA inspection against the checklist, with photos</td><td>Pass or fix list</td></tr><tr><td class="n">9</td><td>Harshita</td><td>List as Ready in the PMS and corporate portal: photos, price, available-from date</td><td>Live listing</td></tr><tr><td class="n">10</td><td>Shruti</td><td>Open the unit ledger and owner payout setup</td><td>Ledger ready</td></tr></tbody></table></div>
+<p><strong>Track:</strong> days from signing to Ready, setup cost against budget, spec pass rate on first inspection.</p>
+</section><section class="band" id="sop-2-partner-serviced-apartment-homes"><h2>SOP 2: Partner serviced-apartment homes</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Owner</th><th>Trigger</th><th>Done when</th><th>Target time</th></tr></thead><tbody><tr><td>Keerthan</td><td>A serviced-apartment provider wants to list homes with Alta</td><td>Partner homes are in inventory tagged Partner, with a monthly audit scheduled</td><td>2 weeks <strong><span class="prop">proposed</span></strong></td></tr></tbody></table></div>
+<figure class="proc"><div class="scroll diag"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2002 672" width="2002" height="672" role="img" aria-label="SOP 2: Partner serviced-apartment homes: swimlane process diagram" font-family="Inter, system-ui, sans-serif" color="#14211c"><defs><marker id="arr-p2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect x="0.5" y="0.5" width="2001" height="671" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-opacity=".5"/><text transform="translate(19,336) rotate(-90)" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">Alta Living</text><rect x="30" y="0.5" width="34" height="111" style="fill:var(--lane-ext,#f4f2ee)"/><rect x="64" y="0.5" width="1938" height="111" style="fill:var(--lane-ext,#f4f2ee)" fill-opacity=".35"/><line x1="30" y1="112.0" x2="2002" y2="112.0" stroke="currentColor" stroke-opacity=".35"/><text transform="translate(51,56) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Partner provider</text><rect x="30" y="112.5" width="34" height="223" style="fill:var(--lane-founder,#e3efe9)"/><rect x="64" y="112.5" width="1938" height="223" style="fill:var(--lane-founder,#e3efe9)" fill-opacity=".35"/><line x1="30" y1="336.0" x2="2002" y2="336.0" stroke="currentColor" stroke-opacity=".35"/><text transform="translate(51,224) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Keerthan (Founder)</text><rect x="30" y="336.5" width="34" height="111" style="fill:var(--lane-cfo,#e8ecf8)"/><rect x="64" y="336.5" width="1938" height="111" style="fill:var(--lane-cfo,#e8ecf8)" fill-opacity=".35"/><line x1="30" y1="448.0" x2="2002" y2="448.0" stroke="currentColor" stroke-opacity=".35"/><text transform="translate(51,392) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Shruti (CFO)</text><rect x="30" y="448.5" width="34" height="111" style="fill:var(--lane-hk,#e6f2f4)"/><rect x="64" y="448.5" width="1938" height="111" style="fill:var(--lane-hk,#e6f2f4)" fill-opacity=".35"/><line x1="30" y1="560.0" x2="2002" y2="560.0" stroke="currentColor" stroke-opacity=".35"/><text transform="translate(51,504) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Housekeeping</text><rect x="30" y="560.5" width="34" height="111" style="fill:var(--lane-dev,#f0e6f6)"/><rect x="64" y="560.5" width="1938" height="111" style="fill:var(--lane-dev,#f0e6f6)" fill-opacity=".35"/><line x1="30" y1="672.0" x2="2002" y2="672.0" stroke="currentColor" stroke-opacity=".35"/><text transform="translate(51,616) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Harshita (Dev)</text><line x1="30" y1="0" x2="30" y2="672" stroke="currentColor" stroke-opacity=".5"/><polyline points="169.0,168.0 248.0,168.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p2)"/><polyline points="376.0,168.0 449.0,168.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p2)"/><polyline points="472.0,191.0 472.0,263.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p2)"/><text x="478" y="205" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">No</text><polyline points="495.0,168.0 552.0,168.0 552.0,392.0 568.0,392.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p2)"/><text x="501" y="161" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">Yes</text><polyline points="696.0,392.0 712.0,392.0 712.0,168.0 728.0,168.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p2)"/><polyline points="856.0,168.0 929.0,168.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p2)"/><polyline points="952.0,145.0 952.0,56.0 1048.0,56.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p2)"/><text x="958" y="139" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">Partner meets SOPs: 10% / 12.5%</text><polyline points="952.0,191.0 952.0,504.0 1048.0,504.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p2)"/><text x="958" y="205" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">Alta runs ops: 22%</text><polyline points="1176.0,56.0 1192.0,56.0 1192.0,616.0 1208.0,616.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p2)"/><polyline points="1176.0,504.0 1192.0,504.0 1192.0,616.0 1208.0,616.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p2)"/><polyline points="1336.0,616.0 1352.0,616.0 1352.0,168.0 1368.0,168.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p2)"/><polyline points="1496.0,168.0 1569.0,168.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p2)"/><polyline points="1615.0,168.0 1735.0,168.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p2)"/><text x="1621" y="161" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">Yes</text><polyline points="1592.0,145.0 1592.0,56.0 1688.0,56.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p2)"/><text x="1598" y="139" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">No</text><polyline points="1816.0,56.0 1895.0,56.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p2)"/><circle cx="152.0" cy="168.0" r="17" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.6"/><text x="152" y="200.0" font-size="11" text-anchor="middle" fill="currentColor">Partner provider</text><text x="152" y="213.0" font-size="11" text-anchor="middle" fill="currentColor">lead</text><rect x="248" y="137" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="312" y="165.0" font-size="11.5" text-anchor="middle" fill="currentColor">Visit 3 sample</text><text x="312" y="179.0" font-size="11.5" text-anchor="middle" fill="currentColor">homes vs spec</text><polygon points="472.0,145.0 495.0,168.0 472.0,191.0 449.0,168.0" style="fill:var(--gate,#ffd84a)" stroke="currentColor" stroke-width="1.4"/><path d="M466.0,162.0 L478.0,174.0 M478.0,162.0 L466.0,174.0" stroke="#14211c" stroke-width="2.4"/><text x="472" y="137.0" font-size="11" text-anchor="middle" font-weight="600" fill="currentColor">Meets spec?</text><circle cx="472.0" cy="280.0" r="17" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="3.2"/><text x="472" y="312.0" font-size="11" text-anchor="middle" fill="currentColor">Not now, recheck in</text><text x="472" y="325.0" font-size="11" text-anchor="middle" fill="currentColor">6 months</text><rect x="568" y="361" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="632" y="389.0" font-size="11.5" text-anchor="middle" fill="currentColor">Set tier: 10% /</text><text x="632" y="403.0" font-size="11.5" text-anchor="middle" fill="currentColor">12.5%, check margin</text><rect x="728" y="137" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="792" y="165.0" font-size="11.5" text-anchor="middle" fill="currentColor">Sign partner</text><text x="792" y="179.0" font-size="11.5" text-anchor="middle" fill="currentColor">agreement</text><polygon points="952.0,145.0 975.0,168.0 952.0,191.0 929.0,168.0" style="fill:var(--gate,#ffd84a)" stroke="currentColor" stroke-width="1.4"/><path d="M946.0,162.0 L958.0,174.0 M958.0,162.0 L946.0,174.0" stroke="#14211c" stroke-width="2.4"/><text x="925" y="139.0" font-size="11" text-anchor="end" font-weight="600" fill="currentColor">Who runs ops?</text><rect x="1048" y="25" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1112" y="53.0" font-size="11.5" text-anchor="middle" fill="currentColor">Adopt Alta SOPs,</text><text x="1112" y="67.0" font-size="11.5" text-anchor="middle" fill="currentColor">clean twice a week</text><rect x="1048" y="473" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1112" y="501.0" font-size="11.5" text-anchor="middle" fill="currentColor">Add homes to Alta</text><text x="1112" y="515.0" font-size="11.5" text-anchor="middle" fill="currentColor">cleaning rota</text><rect x="1208" y="585" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1272" y="613.0" font-size="11.5" text-anchor="middle" fill="currentColor">Add to inventory,</text><text x="1272" y="627.0" font-size="11.5" text-anchor="middle" fill="currentColor">tag Partner</text><rect x="1368" y="137" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1432" y="165.0" font-size="11.5" text-anchor="middle" fill="currentColor">Monthly audit and</text><text x="1432" y="179.0" font-size="11.5" text-anchor="middle" fill="currentColor">guest feedback</text><polygon points="1592.0,145.0 1615.0,168.0 1592.0,191.0 1569.0,168.0" style="fill:var(--gate,#ffd84a)" stroke="currentColor" stroke-width="1.4"/><path d="M1586.0,162.0 L1598.0,174.0 M1598.0,162.0 L1586.0,174.0" stroke="#14211c" stroke-width="2.4"/><text x="1592" y="206.0" font-size="11" text-anchor="middle" font-weight="600" fill="currentColor">Audit passed?</text><circle cx="1752.0" cy="168.0" r="17" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="3.2"/><text x="1752" y="200.0" font-size="11" text-anchor="middle" fill="currentColor">Stay listed</text><rect x="1688" y="25" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1752" y="60.0" font-size="11.5" text-anchor="middle" fill="currentColor">Fix within 7 days</text><circle cx="1912.0" cy="56.0" r="17" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="3.2"/><text x="1912" y="88.0" font-size="11" text-anchor="middle" fill="currentColor">Second fail: delist</text><text x="1912" y="101.0" font-size="11" text-anchor="middle" fill="currentColor">or Alta runs ops</text></svg></div><figcaption>SOP 2: Partner serviced-apartment homes. Swimlanes show who does each step; yellow diamonds are decisions. Scroll sideways on small screens.<span class="copies"><button type="button" data-copy="bpmn-p2">Copy BPMN XML</button><button type="button" data-copy="mmd-p2">Copy Mermaid</button></span></figcaption></figure><script type="text/plain" id="bpmn-p2">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;bpmn:definitions xmlns:bpmn=&quot;http://www.omg.org/spec/BPMN/20100524/MODEL&quot; xmlns:bpmndi=&quot;http://www.omg.org/spec/BPMN/20100524/DI&quot; xmlns:dc=&quot;http://www.omg.org/spec/DD/20100524/DC&quot; xmlns:di=&quot;http://www.omg.org/spec/DD/20100524/DI&quot; id=&quot;defs_p2&quot; targetNamespace=&quot;https://altaliving.in/bpmn&quot; exporter=&quot;Alta Living playbook builder&quot; exporterVersion=&quot;0.1&quot;&gt;
+  &lt;bpmn:collaboration id=&quot;p2_collab&quot;&gt;
+    &lt;bpmn:participant id=&quot;p2_pool&quot; name=&quot;SOP 2: Partner serviced-apartment homes&quot; processRef=&quot;p2_process&quot; /&gt;
+  &lt;/bpmn:collaboration&gt;
+  &lt;bpmn:process id=&quot;p2_process&quot; name=&quot;SOP 2: Partner serviced-apartment homes&quot; isExecutable=&quot;false&quot;&gt;
+    &lt;bpmn:laneSet id=&quot;p2_lanes&quot;&gt;
+      &lt;bpmn:lane id=&quot;p2_lane_partner&quot; name=&quot;Partner provider&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;p2_t4&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p2_t8&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p2_e2&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;p2_lane_founder&quot; name=&quot;Keerthan (Founder)&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;p2_s&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p2_t1&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p2_g1&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p2_e0&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p2_t3&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p2_g2&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p2_t7&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p2_g3&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p2_e1&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;p2_lane_cfo&quot; name=&quot;Shruti (CFO)&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;p2_t2&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;p2_lane_hk&quot; name=&quot;Housekeeping&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;p2_t5&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;p2_lane_dev&quot; name=&quot;Harshita (Dev)&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;p2_t6&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+    &lt;/bpmn:laneSet&gt;
+    &lt;bpmn:startEvent id=&quot;p2_s&quot; name=&quot;Partner provider lead&quot;&gt;
+      &lt;bpmn:outgoing&gt;p2_f0&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:startEvent&gt;
+    &lt;bpmn:task id=&quot;p2_t1&quot; name=&quot;Visit 3 sample homes vs spec&quot;&gt;
+      &lt;bpmn:incoming&gt;p2_f0&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p2_f1&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;p2_g1&quot; name=&quot;Meets spec?&quot;&gt;
+      &lt;bpmn:incoming&gt;p2_f1&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p2_f2&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;p2_f3&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:exclusiveGateway&gt;
+    &lt;bpmn:endEvent id=&quot;p2_e0&quot; name=&quot;Not now, recheck in 6 months&quot;&gt;
+      &lt;bpmn:incoming&gt;p2_f2&lt;/bpmn:incoming&gt;
+    &lt;/bpmn:endEvent&gt;
+    &lt;bpmn:task id=&quot;p2_t2&quot; name=&quot;Set tier: 10% / 12.5%, check margin&quot;&gt;
+      &lt;bpmn:incoming&gt;p2_f3&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p2_f4&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p2_t3&quot; name=&quot;Sign partner agreement&quot;&gt;
+      &lt;bpmn:incoming&gt;p2_f4&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p2_f5&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;p2_g2&quot; name=&quot;Who runs ops?&quot;&gt;
+      &lt;bpmn:incoming&gt;p2_f5&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p2_f6&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;p2_f7&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:exclusiveGateway&gt;
+    &lt;bpmn:task id=&quot;p2_t4&quot; name=&quot;Adopt Alta SOPs, clean twice a week&quot;&gt;
+      &lt;bpmn:incoming&gt;p2_f6&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p2_f8&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p2_t5&quot; name=&quot;Add homes to Alta cleaning rota&quot;&gt;
+      &lt;bpmn:incoming&gt;p2_f7&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p2_f9&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p2_t6&quot; name=&quot;Add to inventory, tag Partner&quot;&gt;
+      &lt;bpmn:incoming&gt;p2_f8&lt;/bpmn:incoming&gt;
+      &lt;bpmn:incoming&gt;p2_f9&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p2_f10&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p2_t7&quot; name=&quot;Monthly audit and guest feedback&quot;&gt;
+      &lt;bpmn:incoming&gt;p2_f10&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p2_f11&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;p2_g3&quot; name=&quot;Audit passed?&quot;&gt;
+      &lt;bpmn:incoming&gt;p2_f11&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p2_f12&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;p2_f13&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:exclusiveGateway&gt;
+    &lt;bpmn:endEvent id=&quot;p2_e1&quot; name=&quot;Stay listed&quot;&gt;
+      &lt;bpmn:incoming&gt;p2_f12&lt;/bpmn:incoming&gt;
+    &lt;/bpmn:endEvent&gt;
+    &lt;bpmn:task id=&quot;p2_t8&quot; name=&quot;Fix within 7 days&quot;&gt;
+      &lt;bpmn:incoming&gt;p2_f13&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p2_f14&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:endEvent id=&quot;p2_e2&quot; name=&quot;Second fail: delist or Alta runs ops&quot;&gt;
+      &lt;bpmn:incoming&gt;p2_f14&lt;/bpmn:incoming&gt;
+    &lt;/bpmn:endEvent&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p2_f0&quot; sourceRef=&quot;p2_s&quot; targetRef=&quot;p2_t1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p2_f1&quot; sourceRef=&quot;p2_t1&quot; targetRef=&quot;p2_g1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p2_f2&quot; name=&quot;No&quot; sourceRef=&quot;p2_g1&quot; targetRef=&quot;p2_e0&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p2_f3&quot; name=&quot;Yes&quot; sourceRef=&quot;p2_g1&quot; targetRef=&quot;p2_t2&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p2_f4&quot; sourceRef=&quot;p2_t2&quot; targetRef=&quot;p2_t3&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p2_f5&quot; sourceRef=&quot;p2_t3&quot; targetRef=&quot;p2_g2&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p2_f6&quot; name=&quot;Partner meets SOPs: 10% / 12.5%&quot; sourceRef=&quot;p2_g2&quot; targetRef=&quot;p2_t4&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p2_f7&quot; name=&quot;Alta runs ops: 22%&quot; sourceRef=&quot;p2_g2&quot; targetRef=&quot;p2_t5&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p2_f8&quot; sourceRef=&quot;p2_t4&quot; targetRef=&quot;p2_t6&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p2_f9&quot; sourceRef=&quot;p2_t5&quot; targetRef=&quot;p2_t6&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p2_f10&quot; sourceRef=&quot;p2_t6&quot; targetRef=&quot;p2_t7&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p2_f11&quot; sourceRef=&quot;p2_t7&quot; targetRef=&quot;p2_g3&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p2_f12&quot; name=&quot;Yes&quot; sourceRef=&quot;p2_g3&quot; targetRef=&quot;p2_e1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p2_f13&quot; name=&quot;No&quot; sourceRef=&quot;p2_g3&quot; targetRef=&quot;p2_t8&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p2_f14&quot; sourceRef=&quot;p2_t8&quot; targetRef=&quot;p2_e2&quot; /&gt;
+  &lt;/bpmn:process&gt;
+  &lt;bpmndi:BPMNDiagram id=&quot;p2_diagram&quot;&gt;&lt;bpmndi:BPMNPlane id=&quot;p2_plane&quot; bpmnElement=&quot;p2_collab&quot;&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p2_pool_di&quot; bpmnElement=&quot;p2_pool&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;0&quot; y=&quot;0&quot; width=&quot;2002&quot; height=&quot;672&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p2_lane_partner_di&quot; bpmnElement=&quot;p2_lane_partner&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;0&quot; width=&quot;1972&quot; height=&quot;112&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p2_lane_founder_di&quot; bpmnElement=&quot;p2_lane_founder&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;112&quot; width=&quot;1972&quot; height=&quot;224&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p2_lane_cfo_di&quot; bpmnElement=&quot;p2_lane_cfo&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;336&quot; width=&quot;1972&quot; height=&quot;112&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p2_lane_hk_di&quot; bpmnElement=&quot;p2_lane_hk&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;448&quot; width=&quot;1972&quot; height=&quot;112&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p2_lane_dev_di&quot; bpmnElement=&quot;p2_lane_dev&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;560&quot; width=&quot;1972&quot; height=&quot;112&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p2_s_di&quot; bpmnElement=&quot;p2_s&quot;&gt;&lt;dc:Bounds x=&quot;135&quot; y=&quot;151&quot; width=&quot;34&quot; height=&quot;34&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p2_t1_di&quot; bpmnElement=&quot;p2_t1&quot;&gt;&lt;dc:Bounds x=&quot;248&quot; y=&quot;137&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p2_g1_di&quot; bpmnElement=&quot;p2_g1&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;449&quot; y=&quot;145&quot; width=&quot;46&quot; height=&quot;46&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p2_e0_di&quot; bpmnElement=&quot;p2_e0&quot;&gt;&lt;dc:Bounds x=&quot;455&quot; y=&quot;263&quot; width=&quot;34&quot; height=&quot;34&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p2_t2_di&quot; bpmnElement=&quot;p2_t2&quot;&gt;&lt;dc:Bounds x=&quot;568&quot; y=&quot;361&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p2_t3_di&quot; bpmnElement=&quot;p2_t3&quot;&gt;&lt;dc:Bounds x=&quot;728&quot; y=&quot;137&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p2_g2_di&quot; bpmnElement=&quot;p2_g2&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;929&quot; y=&quot;145&quot; width=&quot;46&quot; height=&quot;46&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p2_t4_di&quot; bpmnElement=&quot;p2_t4&quot;&gt;&lt;dc:Bounds x=&quot;1048&quot; y=&quot;25&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p2_t5_di&quot; bpmnElement=&quot;p2_t5&quot;&gt;&lt;dc:Bounds x=&quot;1048&quot; y=&quot;473&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p2_t6_di&quot; bpmnElement=&quot;p2_t6&quot;&gt;&lt;dc:Bounds x=&quot;1208&quot; y=&quot;585&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p2_t7_di&quot; bpmnElement=&quot;p2_t7&quot;&gt;&lt;dc:Bounds x=&quot;1368&quot; y=&quot;137&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p2_g3_di&quot; bpmnElement=&quot;p2_g3&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;1569&quot; y=&quot;145&quot; width=&quot;46&quot; height=&quot;46&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p2_e1_di&quot; bpmnElement=&quot;p2_e1&quot;&gt;&lt;dc:Bounds x=&quot;1735&quot; y=&quot;151&quot; width=&quot;34&quot; height=&quot;34&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p2_t8_di&quot; bpmnElement=&quot;p2_t8&quot;&gt;&lt;dc:Bounds x=&quot;1688&quot; y=&quot;25&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p2_e2_di&quot; bpmnElement=&quot;p2_e2&quot;&gt;&lt;dc:Bounds x=&quot;1895&quot; y=&quot;39&quot; width=&quot;34&quot; height=&quot;34&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p2_f0_di&quot; bpmnElement=&quot;p2_f0&quot;&gt;&lt;di:waypoint x=&quot;169&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;248&quot; y=&quot;168&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p2_f1_di&quot; bpmnElement=&quot;p2_f1&quot;&gt;&lt;di:waypoint x=&quot;376&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;449&quot; y=&quot;168&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p2_f2_di&quot; bpmnElement=&quot;p2_f2&quot;&gt;&lt;di:waypoint x=&quot;472&quot; y=&quot;191&quot; /&gt;&lt;di:waypoint x=&quot;472&quot; y=&quot;263&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p2_f3_di&quot; bpmnElement=&quot;p2_f3&quot;&gt;&lt;di:waypoint x=&quot;495&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;552&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;552&quot; y=&quot;392&quot; /&gt;&lt;di:waypoint x=&quot;568&quot; y=&quot;392&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p2_f4_di&quot; bpmnElement=&quot;p2_f4&quot;&gt;&lt;di:waypoint x=&quot;696&quot; y=&quot;392&quot; /&gt;&lt;di:waypoint x=&quot;712&quot; y=&quot;392&quot; /&gt;&lt;di:waypoint x=&quot;712&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;728&quot; y=&quot;168&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p2_f5_di&quot; bpmnElement=&quot;p2_f5&quot;&gt;&lt;di:waypoint x=&quot;856&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;929&quot; y=&quot;168&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p2_f6_di&quot; bpmnElement=&quot;p2_f6&quot;&gt;&lt;di:waypoint x=&quot;952&quot; y=&quot;145&quot; /&gt;&lt;di:waypoint x=&quot;952&quot; y=&quot;56&quot; /&gt;&lt;di:waypoint x=&quot;1048&quot; y=&quot;56&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p2_f7_di&quot; bpmnElement=&quot;p2_f7&quot;&gt;&lt;di:waypoint x=&quot;952&quot; y=&quot;191&quot; /&gt;&lt;di:waypoint x=&quot;952&quot; y=&quot;504&quot; /&gt;&lt;di:waypoint x=&quot;1048&quot; y=&quot;504&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p2_f8_di&quot; bpmnElement=&quot;p2_f8&quot;&gt;&lt;di:waypoint x=&quot;1176&quot; y=&quot;56&quot; /&gt;&lt;di:waypoint x=&quot;1192&quot; y=&quot;56&quot; /&gt;&lt;di:waypoint x=&quot;1192&quot; y=&quot;616&quot; /&gt;&lt;di:waypoint x=&quot;1208&quot; y=&quot;616&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p2_f9_di&quot; bpmnElement=&quot;p2_f9&quot;&gt;&lt;di:waypoint x=&quot;1176&quot; y=&quot;504&quot; /&gt;&lt;di:waypoint x=&quot;1192&quot; y=&quot;504&quot; /&gt;&lt;di:waypoint x=&quot;1192&quot; y=&quot;616&quot; /&gt;&lt;di:waypoint x=&quot;1208&quot; y=&quot;616&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p2_f10_di&quot; bpmnElement=&quot;p2_f10&quot;&gt;&lt;di:waypoint x=&quot;1336&quot; y=&quot;616&quot; /&gt;&lt;di:waypoint x=&quot;1352&quot; y=&quot;616&quot; /&gt;&lt;di:waypoint x=&quot;1352&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;1368&quot; y=&quot;168&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p2_f11_di&quot; bpmnElement=&quot;p2_f11&quot;&gt;&lt;di:waypoint x=&quot;1496&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;1569&quot; y=&quot;168&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p2_f12_di&quot; bpmnElement=&quot;p2_f12&quot;&gt;&lt;di:waypoint x=&quot;1615&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;1735&quot; y=&quot;168&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p2_f13_di&quot; bpmnElement=&quot;p2_f13&quot;&gt;&lt;di:waypoint x=&quot;1592&quot; y=&quot;145&quot; /&gt;&lt;di:waypoint x=&quot;1592&quot; y=&quot;56&quot; /&gt;&lt;di:waypoint x=&quot;1688&quot; y=&quot;56&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p2_f14_di&quot; bpmnElement=&quot;p2_f14&quot;&gt;&lt;di:waypoint x=&quot;1816&quot; y=&quot;56&quot; /&gt;&lt;di:waypoint x=&quot;1895&quot; y=&quot;56&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+  &lt;/bpmndi:BPMNPlane&gt;&lt;/bpmndi:BPMNDiagram&gt;
+&lt;/bpmn:definitions&gt;
+</script><script type="text/plain" id="mmd-p2">flowchart LR
+  subgraph partner[&quot;Partner provider&quot;]
+    direction LR
+    t4_partner[&quot;Adopt Alta SOPs, clean twice a week&quot;]
+    t8_partner[&quot;Fix within 7 days&quot;]
+    e2_partner(((&quot;Second fail: delist or Alta runs ops&quot;)))
+  end
+  subgraph founder[&quot;Keerthan (Founder)&quot;]
+    direction LR
+    s_founder((&quot;Partner provider lead&quot;))
+    t1_founder[&quot;Visit 3 sample homes vs spec&quot;]
+    g1_founder{&quot;Meets spec?&quot;}
+    e0_founder(((&quot;Not now, recheck in 6 months&quot;)))
+    t3_founder[&quot;Sign partner agreement&quot;]
+    g2_founder{&quot;Who runs ops?&quot;}
+    t7_founder[&quot;Monthly audit and guest feedback&quot;]
+    g3_founder{&quot;Audit passed?&quot;}
+    e1_founder(((&quot;Stay listed&quot;)))
+  end
+  subgraph cfo[&quot;Shruti (CFO)&quot;]
+    direction LR
+    t2_cfo[&quot;Set tier: 10% / 12.5%, check margin&quot;]
+  end
+  subgraph hk[&quot;Housekeeping&quot;]
+    direction LR
+    t5_hk[&quot;Add homes to Alta cleaning rota&quot;]
+  end
+  subgraph dev[&quot;Harshita (Dev)&quot;]
+    direction LR
+    t6_dev[&quot;Add to inventory, tag Partner&quot;]
+  end
+  s_founder --&gt; t1_founder
+  t1_founder --&gt; g1_founder
+  g1_founder --&gt;|No| e0_founder
+  g1_founder --&gt;|Yes| t2_cfo
+  t2_cfo --&gt; t3_founder
+  t3_founder --&gt; g2_founder
+  g2_founder --&gt;|Partner meets SOPs: 10% / 12.5%| t4_partner
+  g2_founder --&gt;|Alta runs ops: 22%| t5_hk
+  t4_partner --&gt; t6_dev
+  t5_hk --&gt; t6_dev
+  t6_dev --&gt; t7_founder
+  t7_founder --&gt; g3_founder
+  g3_founder --&gt;|Yes| e1_founder
+  g3_founder --&gt;|No| t8_partner
+  t8_partner --&gt; e2_partner</script>
+<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Who</th><th>Step</th><th>Output</th></tr></thead><tbody><tr><td class="n">1</td><td>Keerthan</td><td>Visit 3 sample homes and score them against the Home standard spec</td><td>Spec scores</td></tr><tr><td class="n">2</td><td>Keerthan</td><td>If they fail, say not now and recheck in 6 months</td><td>Reason logged</td></tr><tr><td class="n">3</td><td>Shruti</td><td>Set the commission tier (10% base, 12.5% for premium buildings, 22% if Alta runs ops) and check margin at Alta&#x27;s corporate price</td><td>Commission terms</td></tr><tr><td class="n">4</td><td>Keerthan</td><td>Sign the partner agreement: commission, 48-hour availability updates, quality clauses, exit terms</td><td>Signed agreement</td></tr><tr><td class="n">5</td><td>Keerthan</td><td>Decide who runs ops. The partner can if it meets Alta&#x27;s SOPs (10% or 12.5%). Otherwise Alta does (22%)</td><td>Ops model and tier chosen</td></tr><tr><td class="n">6a</td><td>Partner</td><td>Adopt Alta&#x27;s cleaning SOP (twice a week), check-in standard and issue response time</td><td>SOP sign-off</td></tr><tr><td class="n">6b</td><td>Housekeeping</td><td>Take the homes onto Alta&#x27;s cleaning rota</td><td>Rota updated</td></tr><tr><td class="n">7</td><td>Harshita</td><td>Add homes to inventory tagged Partner, with live availability</td><td>Listed</td></tr><tr><td class="n">8</td><td>Keerthan</td><td>Monthly audit plus guest feedback</td><td>Audit score</td></tr><tr><td class="n">9</td><td>Partner</td><td>If the audit fails, fix it within 7 days. A second failure means delisting, or Alta takes over ops</td><td>Fixed or delisted</td></tr></tbody></table></div>
+<p><strong>Track:</strong> partner homes available within 48 hours, audit pass rate, guest rating in partner homes against Alta homes.</p>
+</section><section class="band" id="sop-3-corporate-sales-lead-to-live-compa"><h2>SOP 3: Corporate sales, lead to live company</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Owner</th><th>Trigger</th><th>Done when</th><th>Target time</th></tr></thead><tbody><tr><td>Hitanshu</td><td>Warm lead: past guest, cohort contact, HR intro (for example Yashaswini at Bosch)</td><td>Company account is live on the portal and HR knows how to request a home</td><td>3–6 weeks <strong><span class="prop">proposed</span></strong></td></tr></tbody></table></div>
+<figure class="proc"><div class="scroll diag"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2322 784" width="2322" height="784" role="img" aria-label="SOP 3: Corporate sales, lead to live company: swimlane process diagram" font-family="Inter, system-ui, sans-serif" color="#14211c"><defs><marker id="arr-p3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect x="0.5" y="0.5" width="2321" height="783" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-opacity=".5"/><text transform="translate(19,392) rotate(-90)" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">Alta Living</text><rect x="30" y="0.5" width="34" height="223" style="fill:var(--lane-ext,#f4f2ee)"/><rect x="64" y="0.5" width="2258" height="223" style="fill:var(--lane-ext,#f4f2ee)" fill-opacity=".35"/><line x1="30" y1="224.0" x2="2322" y2="224.0" stroke="currentColor" stroke-opacity=".35"/><text transform="translate(51,112) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Company HR</text><rect x="30" y="224.5" width="34" height="223" style="fill:var(--lane-sales,#fdf1d2)"/><rect x="64" y="224.5" width="2258" height="223" style="fill:var(--lane-sales,#fdf1d2)" fill-opacity=".35"/><line x1="30" y1="448.0" x2="2322" y2="448.0" stroke="currentColor" stroke-opacity=".35"/><text transform="translate(51,336) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Hitanshu (Sales)</text><rect x="30" y="448.5" width="34" height="111" style="fill:var(--lane-cfo,#e8ecf8)"/><rect x="64" y="448.5" width="2258" height="111" style="fill:var(--lane-cfo,#e8ecf8)" fill-opacity=".35"/><line x1="30" y1="560.0" x2="2322" y2="560.0" stroke="currentColor" stroke-opacity=".35"/><text transform="translate(51,504) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Shruti (CFO)</text><rect x="30" y="560.5" width="34" height="111" style="fill:var(--lane-founder,#e3efe9)"/><rect x="64" y="560.5" width="2258" height="111" style="fill:var(--lane-founder,#e3efe9)" fill-opacity=".35"/><line x1="30" y1="672.0" x2="2322" y2="672.0" stroke="currentColor" stroke-opacity=".35"/><text transform="translate(51,616) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Keerthan (Founder)</text><rect x="30" y="672.5" width="34" height="111" style="fill:var(--lane-dev,#f0e6f6)"/><rect x="64" y="672.5" width="2258" height="111" style="fill:var(--lane-dev,#f0e6f6)" fill-opacity=".35"/><line x1="30" y1="784.0" x2="2322" y2="784.0" stroke="currentColor" stroke-opacity=".35"/><text transform="translate(51,728) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Harshita (Dev)</text><line x1="30" y1="0" x2="30" y2="784" stroke="currentColor" stroke-opacity=".5"/><polyline points="169.0,280.0 248.0,280.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p3)"/><polyline points="376.0,280.0 449.0,280.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p3)"/><polyline points="472.0,303.0 472.0,375.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p3)"/><text x="478" y="317" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">No</text><polyline points="495.0,280.0 568.0,280.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p3)"/><text x="501" y="273" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">Yes</text><polyline points="696.0,280.0 769.0,280.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p3)"/><polyline points="792.0,303.0 792.0,504.0 888.0,504.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p3)"/><text x="798" y="317" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">Yes</text><polyline points="815.0,280.0 1192.0,280.0 1192.0,56.0 1208.0,56.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p3)"/><text x="821" y="273" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">No</text><polyline points="1016.0,504.0 1032.0,504.0 1032.0,616.0 1048.0,616.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p3)"/><polyline points="1176.0,616.0 1192.0,616.0 1192.0,56.0 1208.0,56.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p3)"/><polyline points="1336.0,56.0 1409.0,56.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p3)"/><polyline points="1432.0,79.0 1432.0,151.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p3)"/><text x="1438" y="93" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">No</text><polyline points="1455.0,56.0 1512.0,56.0 1512.0,504.0 1528.0,504.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p3)"/><text x="1461" y="49" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">Yes</text><polyline points="1656.0,504.0 1672.0,504.0 1672.0,56.0 1688.0,56.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p3)"/><polyline points="1816.0,56.0 1832.0,56.0 1832.0,728.0 1848.0,728.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p3)"/><polyline points="1976.0,728.0 1992.0,728.0 1992.0,280.0 2008.0,280.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p3)"/><polyline points="2136.0,280.0 2215.0,280.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p3)"/><circle cx="152.0" cy="280.0" r="17" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.6"/><text x="152" y="312.0" font-size="11" text-anchor="middle" fill="currentColor">Warm lead</text><rect x="248" y="249" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="312" y="270.0" font-size="11.5" text-anchor="middle" fill="currentColor">Discovery call:</text><text x="312" y="284.0" font-size="11.5" text-anchor="middle" fill="currentColor">joiners, budget,</text><text x="312" y="298.0" font-size="11.5" text-anchor="middle" fill="currentColor">payer, GST</text><polygon points="472.0,257.0 495.0,280.0 472.0,303.0 449.0,280.0" style="fill:var(--gate,#ffd84a)" stroke="currentColor" stroke-width="1.4"/><path d="M466.0,274.0 L478.0,286.0 M478.0,274.0 L466.0,286.0" stroke="#14211c" stroke-width="2.4"/><text x="472" y="249.0" font-size="11" text-anchor="middle" font-weight="600" fill="currentColor">Qualified?</text><circle cx="472.0" cy="392.0" r="17" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="3.2"/><text x="472" y="424.0" font-size="11" text-anchor="middle" fill="currentColor">Nurture monthly</text><rect x="568" y="249" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="632" y="277.0" font-size="11.5" text-anchor="middle" fill="currentColor">Send proposal and</text><text x="632" y="291.0" font-size="11.5" text-anchor="middle" fill="currentColor">rate card</text><polygon points="792.0,257.0 815.0,280.0 792.0,303.0 769.0,280.0" style="fill:var(--gate,#ffd84a)" stroke="currentColor" stroke-width="1.4"/><path d="M786.0,274.0 L798.0,286.0 M798.0,274.0 L786.0,286.0" stroke="#14211c" stroke-width="2.4"/><text x="792" y="249.0" font-size="11" text-anchor="middle" font-weight="600" fill="currentColor">Discount above 5%?</text><rect x="888" y="473" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="952" y="508.0" font-size="11.5" text-anchor="middle" fill="currentColor">Margin check</text><rect x="1048" y="585" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1112" y="620.0" font-size="11.5" text-anchor="middle" fill="currentColor">Approve or revise</text><rect x="1208" y="25" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1272" y="60.0" font-size="11.5" text-anchor="middle" fill="currentColor">Review proposal</text><polygon points="1432.0,33.0 1455.0,56.0 1432.0,79.0 1409.0,56.0" style="fill:var(--gate,#ffd84a)" stroke="currentColor" stroke-width="1.4"/><path d="M1426.0,50.0 L1438.0,62.0 M1438.0,50.0 L1426.0,62.0" stroke="#14211c" stroke-width="2.4"/><text x="1432" y="25.0" font-size="11" text-anchor="middle" font-weight="600" fill="currentColor">Accept?</text><circle cx="1432.0" cy="168.0" r="17" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="3.2"/><text x="1432" y="200.0" font-size="11" text-anchor="middle" fill="currentColor">Lost: log reason</text><rect x="1528" y="473" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1592" y="501.0" font-size="11.5" text-anchor="middle" fill="currentColor">Agreement and</text><text x="1592" y="515.0" font-size="11.5" text-anchor="middle" fill="currentColor">billing setup</text><rect x="1688" y="25" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1752" y="60.0" font-size="11.5" text-anchor="middle" fill="currentColor">Sign agreement</text><rect x="1848" y="697" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1912" y="725.0" font-size="11.5" text-anchor="middle" fill="currentColor">Company account and</text><text x="1912" y="739.0" font-size="11.5" text-anchor="middle" fill="currentColor">HR logins</text><rect x="2008" y="249" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="2072" y="277.0" font-size="11.5" text-anchor="middle" fill="currentColor">Kickoff: how to</text><text x="2072" y="291.0" font-size="11.5" text-anchor="middle" fill="currentColor">request a home</text><circle cx="2232.0" cy="280.0" r="17" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="3.2"/><text x="2232" y="312.0" font-size="11" text-anchor="middle" fill="currentColor">Company live</text></svg></div><figcaption>SOP 3: Corporate sales, lead to live company. Swimlanes show who does each step; yellow diamonds are decisions. Scroll sideways on small screens.<span class="copies"><button type="button" data-copy="bpmn-p3">Copy BPMN XML</button><button type="button" data-copy="mmd-p3">Copy Mermaid</button></span></figcaption></figure><script type="text/plain" id="bpmn-p3">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;bpmn:definitions xmlns:bpmn=&quot;http://www.omg.org/spec/BPMN/20100524/MODEL&quot; xmlns:bpmndi=&quot;http://www.omg.org/spec/BPMN/20100524/DI&quot; xmlns:dc=&quot;http://www.omg.org/spec/DD/20100524/DC&quot; xmlns:di=&quot;http://www.omg.org/spec/DD/20100524/DI&quot; id=&quot;defs_p3&quot; targetNamespace=&quot;https://altaliving.in/bpmn&quot; exporter=&quot;Alta Living playbook builder&quot; exporterVersion=&quot;0.1&quot;&gt;
+  &lt;bpmn:collaboration id=&quot;p3_collab&quot;&gt;
+    &lt;bpmn:participant id=&quot;p3_pool&quot; name=&quot;SOP 3: Corporate sales, lead to live company&quot; processRef=&quot;p3_process&quot; /&gt;
+  &lt;/bpmn:collaboration&gt;
+  &lt;bpmn:process id=&quot;p3_process&quot; name=&quot;SOP 3: Corporate sales, lead to live company&quot; isExecutable=&quot;false&quot;&gt;
+    &lt;bpmn:laneSet id=&quot;p3_lanes&quot;&gt;
+      &lt;bpmn:lane id=&quot;p3_lane_hr&quot; name=&quot;Company HR&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;p3_t5&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p3_g3&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p3_e1&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p3_t7&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;p3_lane_sales&quot; name=&quot;Hitanshu (Sales)&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;p3_s&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p3_t1&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p3_g1&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p3_e0&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p3_t2&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p3_g2&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p3_t9&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p3_e&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;p3_lane_cfo&quot; name=&quot;Shruti (CFO)&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;p3_t3&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p3_t6&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;p3_lane_founder&quot; name=&quot;Keerthan (Founder)&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;p3_t4&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;p3_lane_dev&quot; name=&quot;Harshita (Dev)&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;p3_t8&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+    &lt;/bpmn:laneSet&gt;
+    &lt;bpmn:startEvent id=&quot;p3_s&quot; name=&quot;Warm lead&quot;&gt;
+      &lt;bpmn:outgoing&gt;p3_f0&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:startEvent&gt;
+    &lt;bpmn:task id=&quot;p3_t1&quot; name=&quot;Discovery call: joiners, budget, payer, GST&quot;&gt;
+      &lt;bpmn:incoming&gt;p3_f0&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p3_f1&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;p3_g1&quot; name=&quot;Qualified?&quot;&gt;
+      &lt;bpmn:incoming&gt;p3_f1&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p3_f2&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;p3_f3&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:exclusiveGateway&gt;
+    &lt;bpmn:endEvent id=&quot;p3_e0&quot; name=&quot;Nurture monthly&quot;&gt;
+      &lt;bpmn:incoming&gt;p3_f2&lt;/bpmn:incoming&gt;
+    &lt;/bpmn:endEvent&gt;
+    &lt;bpmn:task id=&quot;p3_t2&quot; name=&quot;Send proposal and rate card&quot;&gt;
+      &lt;bpmn:incoming&gt;p3_f3&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p3_f4&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;p3_g2&quot; name=&quot;Discount above 5%?&quot;&gt;
+      &lt;bpmn:incoming&gt;p3_f4&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p3_f5&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;p3_f6&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:exclusiveGateway&gt;
+    &lt;bpmn:task id=&quot;p3_t3&quot; name=&quot;Margin check&quot;&gt;
+      &lt;bpmn:incoming&gt;p3_f5&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p3_f7&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p3_t4&quot; name=&quot;Approve or revise&quot;&gt;
+      &lt;bpmn:incoming&gt;p3_f7&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p3_f8&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p3_t5&quot; name=&quot;Review proposal&quot;&gt;
+      &lt;bpmn:incoming&gt;p3_f6&lt;/bpmn:incoming&gt;
+      &lt;bpmn:incoming&gt;p3_f8&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p3_f9&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;p3_g3&quot; name=&quot;Accept?&quot;&gt;
+      &lt;bpmn:incoming&gt;p3_f9&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p3_f10&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;p3_f11&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:exclusiveGateway&gt;
+    &lt;bpmn:endEvent id=&quot;p3_e1&quot; name=&quot;Lost: log reason&quot;&gt;
+      &lt;bpmn:incoming&gt;p3_f10&lt;/bpmn:incoming&gt;
+    &lt;/bpmn:endEvent&gt;
+    &lt;bpmn:task id=&quot;p3_t6&quot; name=&quot;Agreement and billing setup&quot;&gt;
+      &lt;bpmn:incoming&gt;p3_f11&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p3_f12&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p3_t7&quot; name=&quot;Sign agreement&quot;&gt;
+      &lt;bpmn:incoming&gt;p3_f12&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p3_f13&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p3_t8&quot; name=&quot;Company account and HR logins&quot;&gt;
+      &lt;bpmn:incoming&gt;p3_f13&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p3_f14&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p3_t9&quot; name=&quot;Kickoff: how to request a home&quot;&gt;
+      &lt;bpmn:incoming&gt;p3_f14&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p3_f15&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:endEvent id=&quot;p3_e&quot; name=&quot;Company live&quot;&gt;
+      &lt;bpmn:incoming&gt;p3_f15&lt;/bpmn:incoming&gt;
+    &lt;/bpmn:endEvent&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p3_f0&quot; sourceRef=&quot;p3_s&quot; targetRef=&quot;p3_t1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p3_f1&quot; sourceRef=&quot;p3_t1&quot; targetRef=&quot;p3_g1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p3_f2&quot; name=&quot;No&quot; sourceRef=&quot;p3_g1&quot; targetRef=&quot;p3_e0&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p3_f3&quot; name=&quot;Yes&quot; sourceRef=&quot;p3_g1&quot; targetRef=&quot;p3_t2&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p3_f4&quot; sourceRef=&quot;p3_t2&quot; targetRef=&quot;p3_g2&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p3_f5&quot; name=&quot;Yes&quot; sourceRef=&quot;p3_g2&quot; targetRef=&quot;p3_t3&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p3_f6&quot; name=&quot;No&quot; sourceRef=&quot;p3_g2&quot; targetRef=&quot;p3_t5&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p3_f7&quot; sourceRef=&quot;p3_t3&quot; targetRef=&quot;p3_t4&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p3_f8&quot; sourceRef=&quot;p3_t4&quot; targetRef=&quot;p3_t5&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p3_f9&quot; sourceRef=&quot;p3_t5&quot; targetRef=&quot;p3_g3&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p3_f10&quot; name=&quot;No&quot; sourceRef=&quot;p3_g3&quot; targetRef=&quot;p3_e1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p3_f11&quot; name=&quot;Yes&quot; sourceRef=&quot;p3_g3&quot; targetRef=&quot;p3_t6&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p3_f12&quot; sourceRef=&quot;p3_t6&quot; targetRef=&quot;p3_t7&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p3_f13&quot; sourceRef=&quot;p3_t7&quot; targetRef=&quot;p3_t8&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p3_f14&quot; sourceRef=&quot;p3_t8&quot; targetRef=&quot;p3_t9&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p3_f15&quot; sourceRef=&quot;p3_t9&quot; targetRef=&quot;p3_e&quot; /&gt;
+  &lt;/bpmn:process&gt;
+  &lt;bpmndi:BPMNDiagram id=&quot;p3_diagram&quot;&gt;&lt;bpmndi:BPMNPlane id=&quot;p3_plane&quot; bpmnElement=&quot;p3_collab&quot;&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p3_pool_di&quot; bpmnElement=&quot;p3_pool&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;0&quot; y=&quot;0&quot; width=&quot;2322&quot; height=&quot;784&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p3_lane_hr_di&quot; bpmnElement=&quot;p3_lane_hr&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;0&quot; width=&quot;2292&quot; height=&quot;224&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p3_lane_sales_di&quot; bpmnElement=&quot;p3_lane_sales&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;224&quot; width=&quot;2292&quot; height=&quot;224&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p3_lane_cfo_di&quot; bpmnElement=&quot;p3_lane_cfo&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;448&quot; width=&quot;2292&quot; height=&quot;112&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p3_lane_founder_di&quot; bpmnElement=&quot;p3_lane_founder&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;560&quot; width=&quot;2292&quot; height=&quot;112&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p3_lane_dev_di&quot; bpmnElement=&quot;p3_lane_dev&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;672&quot; width=&quot;2292&quot; height=&quot;112&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p3_s_di&quot; bpmnElement=&quot;p3_s&quot;&gt;&lt;dc:Bounds x=&quot;135&quot; y=&quot;263&quot; width=&quot;34&quot; height=&quot;34&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p3_t1_di&quot; bpmnElement=&quot;p3_t1&quot;&gt;&lt;dc:Bounds x=&quot;248&quot; y=&quot;249&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p3_g1_di&quot; bpmnElement=&quot;p3_g1&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;449&quot; y=&quot;257&quot; width=&quot;46&quot; height=&quot;46&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p3_e0_di&quot; bpmnElement=&quot;p3_e0&quot;&gt;&lt;dc:Bounds x=&quot;455&quot; y=&quot;375&quot; width=&quot;34&quot; height=&quot;34&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p3_t2_di&quot; bpmnElement=&quot;p3_t2&quot;&gt;&lt;dc:Bounds x=&quot;568&quot; y=&quot;249&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p3_g2_di&quot; bpmnElement=&quot;p3_g2&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;769&quot; y=&quot;257&quot; width=&quot;46&quot; height=&quot;46&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p3_t3_di&quot; bpmnElement=&quot;p3_t3&quot;&gt;&lt;dc:Bounds x=&quot;888&quot; y=&quot;473&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p3_t4_di&quot; bpmnElement=&quot;p3_t4&quot;&gt;&lt;dc:Bounds x=&quot;1048&quot; y=&quot;585&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p3_t5_di&quot; bpmnElement=&quot;p3_t5&quot;&gt;&lt;dc:Bounds x=&quot;1208&quot; y=&quot;25&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p3_g3_di&quot; bpmnElement=&quot;p3_g3&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;1409&quot; y=&quot;33&quot; width=&quot;46&quot; height=&quot;46&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p3_e1_di&quot; bpmnElement=&quot;p3_e1&quot;&gt;&lt;dc:Bounds x=&quot;1415&quot; y=&quot;151&quot; width=&quot;34&quot; height=&quot;34&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p3_t6_di&quot; bpmnElement=&quot;p3_t6&quot;&gt;&lt;dc:Bounds x=&quot;1528&quot; y=&quot;473&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p3_t7_di&quot; bpmnElement=&quot;p3_t7&quot;&gt;&lt;dc:Bounds x=&quot;1688&quot; y=&quot;25&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p3_t8_di&quot; bpmnElement=&quot;p3_t8&quot;&gt;&lt;dc:Bounds x=&quot;1848&quot; y=&quot;697&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p3_t9_di&quot; bpmnElement=&quot;p3_t9&quot;&gt;&lt;dc:Bounds x=&quot;2008&quot; y=&quot;249&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p3_e_di&quot; bpmnElement=&quot;p3_e&quot;&gt;&lt;dc:Bounds x=&quot;2215&quot; y=&quot;263&quot; width=&quot;34&quot; height=&quot;34&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p3_f0_di&quot; bpmnElement=&quot;p3_f0&quot;&gt;&lt;di:waypoint x=&quot;169&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;248&quot; y=&quot;280&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p3_f1_di&quot; bpmnElement=&quot;p3_f1&quot;&gt;&lt;di:waypoint x=&quot;376&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;449&quot; y=&quot;280&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p3_f2_di&quot; bpmnElement=&quot;p3_f2&quot;&gt;&lt;di:waypoint x=&quot;472&quot; y=&quot;303&quot; /&gt;&lt;di:waypoint x=&quot;472&quot; y=&quot;375&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p3_f3_di&quot; bpmnElement=&quot;p3_f3&quot;&gt;&lt;di:waypoint x=&quot;495&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;568&quot; y=&quot;280&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p3_f4_di&quot; bpmnElement=&quot;p3_f4&quot;&gt;&lt;di:waypoint x=&quot;696&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;769&quot; y=&quot;280&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p3_f5_di&quot; bpmnElement=&quot;p3_f5&quot;&gt;&lt;di:waypoint x=&quot;792&quot; y=&quot;303&quot; /&gt;&lt;di:waypoint x=&quot;792&quot; y=&quot;504&quot; /&gt;&lt;di:waypoint x=&quot;888&quot; y=&quot;504&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p3_f6_di&quot; bpmnElement=&quot;p3_f6&quot;&gt;&lt;di:waypoint x=&quot;815&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;1192&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;1192&quot; y=&quot;56&quot; /&gt;&lt;di:waypoint x=&quot;1208&quot; y=&quot;56&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p3_f7_di&quot; bpmnElement=&quot;p3_f7&quot;&gt;&lt;di:waypoint x=&quot;1016&quot; y=&quot;504&quot; /&gt;&lt;di:waypoint x=&quot;1032&quot; y=&quot;504&quot; /&gt;&lt;di:waypoint x=&quot;1032&quot; y=&quot;616&quot; /&gt;&lt;di:waypoint x=&quot;1048&quot; y=&quot;616&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p3_f8_di&quot; bpmnElement=&quot;p3_f8&quot;&gt;&lt;di:waypoint x=&quot;1176&quot; y=&quot;616&quot; /&gt;&lt;di:waypoint x=&quot;1192&quot; y=&quot;616&quot; /&gt;&lt;di:waypoint x=&quot;1192&quot; y=&quot;56&quot; /&gt;&lt;di:waypoint x=&quot;1208&quot; y=&quot;56&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p3_f9_di&quot; bpmnElement=&quot;p3_f9&quot;&gt;&lt;di:waypoint x=&quot;1336&quot; y=&quot;56&quot; /&gt;&lt;di:waypoint x=&quot;1409&quot; y=&quot;56&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p3_f10_di&quot; bpmnElement=&quot;p3_f10&quot;&gt;&lt;di:waypoint x=&quot;1432&quot; y=&quot;79&quot; /&gt;&lt;di:waypoint x=&quot;1432&quot; y=&quot;151&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p3_f11_di&quot; bpmnElement=&quot;p3_f11&quot;&gt;&lt;di:waypoint x=&quot;1455&quot; y=&quot;56&quot; /&gt;&lt;di:waypoint x=&quot;1512&quot; y=&quot;56&quot; /&gt;&lt;di:waypoint x=&quot;1512&quot; y=&quot;504&quot; /&gt;&lt;di:waypoint x=&quot;1528&quot; y=&quot;504&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p3_f12_di&quot; bpmnElement=&quot;p3_f12&quot;&gt;&lt;di:waypoint x=&quot;1656&quot; y=&quot;504&quot; /&gt;&lt;di:waypoint x=&quot;1672&quot; y=&quot;504&quot; /&gt;&lt;di:waypoint x=&quot;1672&quot; y=&quot;56&quot; /&gt;&lt;di:waypoint x=&quot;1688&quot; y=&quot;56&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p3_f13_di&quot; bpmnElement=&quot;p3_f13&quot;&gt;&lt;di:waypoint x=&quot;1816&quot; y=&quot;56&quot; /&gt;&lt;di:waypoint x=&quot;1832&quot; y=&quot;56&quot; /&gt;&lt;di:waypoint x=&quot;1832&quot; y=&quot;728&quot; /&gt;&lt;di:waypoint x=&quot;1848&quot; y=&quot;728&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p3_f14_di&quot; bpmnElement=&quot;p3_f14&quot;&gt;&lt;di:waypoint x=&quot;1976&quot; y=&quot;728&quot; /&gt;&lt;di:waypoint x=&quot;1992&quot; y=&quot;728&quot; /&gt;&lt;di:waypoint x=&quot;1992&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;2008&quot; y=&quot;280&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p3_f15_di&quot; bpmnElement=&quot;p3_f15&quot;&gt;&lt;di:waypoint x=&quot;2136&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;2215&quot; y=&quot;280&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+  &lt;/bpmndi:BPMNPlane&gt;&lt;/bpmndi:BPMNDiagram&gt;
+&lt;/bpmn:definitions&gt;
+</script><script type="text/plain" id="mmd-p3">flowchart LR
+  subgraph hr[&quot;Company HR&quot;]
+    direction LR
+    t5_hr[&quot;Review proposal&quot;]
+    g3_hr{&quot;Accept?&quot;}
+    e1_hr(((&quot;Lost: log reason&quot;)))
+    t7_hr[&quot;Sign agreement&quot;]
+  end
+  subgraph sales[&quot;Hitanshu (Sales)&quot;]
+    direction LR
+    s_sales((&quot;Warm lead&quot;))
+    t1_sales[&quot;Discovery call: joiners, budget, payer, GST&quot;]
+    g1_sales{&quot;Qualified?&quot;}
+    e0_sales(((&quot;Nurture monthly&quot;)))
+    t2_sales[&quot;Send proposal and rate card&quot;]
+    g2_sales{&quot;Discount above 5%?&quot;}
+    t9_sales[&quot;Kickoff: how to request a home&quot;]
+    e_sales(((&quot;Company live&quot;)))
+  end
+  subgraph cfo[&quot;Shruti (CFO)&quot;]
+    direction LR
+    t3_cfo[&quot;Margin check&quot;]
+    t6_cfo[&quot;Agreement and billing setup&quot;]
+  end
+  subgraph founder[&quot;Keerthan (Founder)&quot;]
+    direction LR
+    t4_founder[&quot;Approve or revise&quot;]
+  end
+  subgraph dev[&quot;Harshita (Dev)&quot;]
+    direction LR
+    t8_dev[&quot;Company account and HR logins&quot;]
+  end
+  s_sales --&gt; t1_sales
+  t1_sales --&gt; g1_sales
+  g1_sales --&gt;|No| e0_sales
+  g1_sales --&gt;|Yes| t2_sales
+  t2_sales --&gt; g2_sales
+  g2_sales --&gt;|Yes| t3_cfo
+  g2_sales --&gt;|No| t5_hr
+  t3_cfo --&gt; t4_founder
+  t4_founder --&gt; t5_hr
+  t5_hr --&gt; g3_hr
+  g3_hr --&gt;|No| e1_hr
+  g3_hr --&gt;|Yes| t6_cfo
+  t6_cfo --&gt; t7_hr
+  t7_hr --&gt; t8_dev
+  t8_dev --&gt; t9_sales
+  t9_sales --&gt; e_sales</script>
+<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Who</th><th>Step</th><th>Output</th></tr></thead><tbody><tr><td class="n">1</td><td>Hitanshu</td><td>Discovery call: relocating joiners a month, cities they come from, budget, who pays, GST and invoicing needs</td><td>Call notes in CRM</td></tr><tr><td class="n">2</td><td>Hitanshu</td><td>Qualify. If it&#x27;s not a fit, nurture monthly</td><td>Qualified / nurture</td></tr><tr><td class="n">3</td><td>Hitanshu</td><td>Send the proposal: rate card, payment model, deposit rule, 48-hour / 7-day promise, twice-weekly cleaning</td><td>Proposal</td></tr><tr><td class="n">4</td><td>Hitanshu</td><td>If the discount is above 5%, Shruti checks margin and Keerthan approves</td><td>Approved price</td></tr><tr><td class="n">5</td><td>Company HR</td><td>Review the proposal. If it&#x27;s lost, log the reason</td><td>Accept / lost</td></tr><tr><td class="n">6</td><td>Shruti</td><td>Draft the agreement and set up billing for company-pay or employee-pay, with GST details</td><td>Agreement draft</td></tr><tr><td class="n">7</td><td>Company HR</td><td>Sign the agreement</td><td>Signed agreement</td></tr><tr><td class="n">8</td><td>Harshita</td><td>Create the company account and HR logins on the portal</td><td>Portal access</td></tr><tr><td class="n">9</td><td>Hitanshu</td><td>Kickoff with HR: how to request a home, contacts, first joiners</td><td>Company live</td></tr></tbody></table></div>
+<p><strong>Track:</strong> leads to qualified to signed, days to sign, homes booked per company in the first 90 days. <strong>Goal for this cycle:</strong> 3 signed companies.</p>
+</section><section class="band" id="sop-4-corporate-stay-request-to-move-out"><h2>SOP 4: Corporate stay, request to move-out</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Owner</th><th>Trigger</th><th>Done when</th><th>Target time</th></tr></thead><tbody><tr><td>Keerthan (until the ops manager joins)</td><td>Employee or HR requests a home through the portal or WhatsApp</td><td>Deposit refunded, review and referral asked for, home back to Ready</td><td>Move-in within 48 hours when inventory exists</td></tr></tbody></table></div>
+<figure class="proc"><div class="scroll diag"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3122 784" width="3122" height="784" role="img" aria-label="SOP 4: Corporate stay, request to move-out: swimlane process diagram" font-family="Inter, system-ui, sans-serif" color="#14211c"><defs><marker id="arr-p4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect x="0.5" y="0.5" width="3121" height="783" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-opacity=".5"/><text transform="translate(19,392) rotate(-90)" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">Alta Living</text><rect x="30" y="0.5" width="34" height="111" style="fill:var(--lane-ext,#f4f2ee)"/><rect x="64" y="0.5" width="3058" height="111" style="fill:var(--lane-ext,#f4f2ee)" fill-opacity=".35"/><line x1="30" y1="112.0" x2="3122" y2="112.0" stroke="currentColor" stroke-opacity=".35"/><text transform="translate(51,56) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Employee / HR</text><rect x="30" y="112.5" width="34" height="111" style="fill:var(--lane-dev,#f0e6f6)"/><rect x="64" y="112.5" width="3058" height="111" style="fill:var(--lane-dev,#f0e6f6)" fill-opacity=".35"/><line x1="30" y1="224.0" x2="3122" y2="224.0" stroke="currentColor" stroke-opacity=".35"/><text transform="translate(51,168) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Harshita (portal)</text><rect x="30" y="224.5" width="34" height="223" style="fill:var(--lane-founder,#e3efe9)"/><rect x="64" y="224.5" width="3058" height="223" style="fill:var(--lane-founder,#e3efe9)" fill-opacity=".35"/><line x1="30" y1="448.0" x2="3122" y2="448.0" stroke="currentColor" stroke-opacity=".35"/><text transform="translate(51,336) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Keerthan (ops)</text><rect x="30" y="448.5" width="34" height="223" style="fill:var(--lane-cfo,#e8ecf8)"/><rect x="64" y="448.5" width="3058" height="223" style="fill:var(--lane-cfo,#e8ecf8)" fill-opacity=".35"/><line x1="30" y1="672.0" x2="3122" y2="672.0" stroke="currentColor" stroke-opacity=".35"/><text transform="translate(51,560) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Shruti (CFO)</text><rect x="30" y="672.5" width="34" height="111" style="fill:var(--lane-hk,#e6f2f4)"/><rect x="64" y="672.5" width="3058" height="111" style="fill:var(--lane-hk,#e6f2f4)" fill-opacity=".35"/><line x1="30" y1="784.0" x2="3122" y2="784.0" stroke="currentColor" stroke-opacity=".35"/><text transform="translate(51,728) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Housekeeping</text><line x1="30" y1="0" x2="30" y2="784" stroke="currentColor" stroke-opacity=".5"/><polyline points="169.0,56.0 232.0,56.0 232.0,168.0 248.0,168.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p4)"/><polyline points="376.0,168.0 392.0,168.0 392.0,280.0 449.0,280.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p4)"/><polyline points="495.0,280.0 888.0,280.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p4)"/><text x="501" y="273" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">Yes</text><polyline points="472.0,303.0 472.0,392.0 609.0,392.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p4)"/><text x="478" y="317" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">No</text><polyline points="632.0,369.0 632.0,280.0 888.0,280.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p4)"/><text x="638" y="363" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">Yes</text><polyline points="655.0,392.0 728.0,392.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p4)"/><text x="661" y="385" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">No</text><polyline points="856.0,392.0 872.0,392.0 872.0,280.0 888.0,280.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p4)"/><polyline points="1016.0,280.0 1032.0,280.0 1032.0,504.0 1048.0,504.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p4)"/><polyline points="1176.0,504.0 1249.0,504.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p4)"/><polyline points="1272.0,527.0 1272.0,599.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p4)"/><text x="1278" y="541" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">No</text><polyline points="1295.0,504.0 1352.0,504.0 1352.0,728.0 1368.0,728.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p4)"/><text x="1301" y="497" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">Yes</text><polyline points="1496.0,728.0 1512.0,728.0 1512.0,280.0 1528.0,280.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p4)"/><polyline points="1656.0,280.0 1672.0,280.0 1672.0,56.0 1688.0,56.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p4)"/><polyline points="1816.0,56.0 1832.0,56.0 1832.0,728.0 1848.0,728.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p4)"/><polyline points="1976.0,728.0 1992.0,728.0 1992.0,504.0 2008.0,504.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p4)"/><polyline points="2136.0,504.0 2152.0,504.0 2152.0,280.0 2168.0,280.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p4)"/><polyline points="2296.0,280.0 2369.0,280.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p4)"/><polyline points="2392.0,303.0 2392.0,660.0 2072.0,660.0 2072.0,535.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p4)"/><text x="2398" y="317" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">Yes</text><polyline points="2415.0,280.0 2472.0,280.0 2472.0,728.0 2488.0,728.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p4)"/><text x="2421" y="273" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">No</text><polyline points="2616.0,728.0 2632.0,728.0 2632.0,504.0 2648.0,504.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p4)"/><polyline points="2776.0,504.0 2792.0,504.0 2792.0,280.0 2808.0,280.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p4)"/><polyline points="2936.0,280.0 3015.0,280.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p4)"/><circle cx="152.0" cy="56.0" r="17" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.6"/><text x="152" y="88.0" font-size="11" text-anchor="middle" fill="currentColor">Home request</text><rect x="248" y="137" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="312" y="165.0" font-size="11.5" text-anchor="middle" fill="currentColor">Log request: dates,</text><text x="312" y="179.0" font-size="11.5" text-anchor="middle" fill="currentColor">area, payer</text><polygon points="472.0,257.0 495.0,280.0 472.0,303.0 449.0,280.0" style="fill:var(--gate,#ffd84a)" stroke="currentColor" stroke-width="1.4"/><path d="M466.0,274.0 L478.0,286.0 M478.0,274.0 L466.0,286.0" stroke="#14211c" stroke-width="2.4"/><text x="472" y="236.0" font-size="11" text-anchor="middle" font-weight="600" fill="currentColor">Alta home ready in</text><text x="472" y="249.0" font-size="11" text-anchor="middle" font-weight="600" fill="currentColor">48h?</text><polygon points="632.0,369.0 655.0,392.0 632.0,415.0 609.0,392.0" style="fill:var(--gate,#ffd84a)" stroke="currentColor" stroke-width="1.4"/><path d="M626.0,386.0 L638.0,398.0 M638.0,386.0 L626.0,398.0" stroke="#14211c" stroke-width="2.4"/><text x="632" y="430.0" font-size="11" text-anchor="middle" font-weight="600" fill="currentColor">Partner home ready</text><text x="632" y="443.0" font-size="11" text-anchor="middle" font-weight="600" fill="currentColor">in 48h?</text><rect x="728" y="361" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="792" y="389.0" font-size="11.5" text-anchor="middle" fill="currentColor">Quote move-in</text><text x="792" y="403.0" font-size="11.5" text-anchor="middle" fill="currentColor">within 7 days</text><rect x="888" y="249" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="952" y="277.0" font-size="11.5" text-anchor="middle" fill="currentColor">Allocate home,</text><text x="952" y="291.0" font-size="11.5" text-anchor="middle" fill="currentColor">confirm in writing</text><rect x="1048" y="473" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1112" y="501.0" font-size="11.5" text-anchor="middle" fill="currentColor">Invoice 1st month +</text><text x="1112" y="515.0" font-size="11.5" text-anchor="middle" fill="currentColor">deposit</text><polygon points="1272.0,481.0 1295.0,504.0 1272.0,527.0 1249.0,504.0" style="fill:var(--gate,#ffd84a)" stroke="currentColor" stroke-width="1.4"/><path d="M1266.0,498.0 L1278.0,510.0 M1278.0,498.0 L1266.0,510.0" stroke="#14211c" stroke-width="2.4"/><text x="1272" y="473.0" font-size="11" text-anchor="middle" font-weight="600" fill="currentColor">Paid within 24h?</text><circle cx="1272.0" cy="616.0" r="17" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="3.2"/><text x="1272" y="648.0" font-size="11" text-anchor="middle" fill="currentColor">Release the hold</text><rect x="1368" y="697" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1432" y="725.0" font-size="11.5" text-anchor="middle" fill="currentColor">Pre-arrival clean,</text><text x="1432" y="739.0" font-size="11.5" text-anchor="middle" fill="currentColor">photos</text><rect x="1528" y="249" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1592" y="277.0" font-size="11.5" text-anchor="middle" fill="currentColor">Send check-in</text><text x="1592" y="291.0" font-size="11.5" text-anchor="middle" fill="currentColor">details</text><rect x="1688" y="25" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1752" y="60.0" font-size="11.5" text-anchor="middle" fill="currentColor">Move in</text><rect x="1848" y="697" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1912" y="725.0" font-size="11.5" text-anchor="middle" fill="currentColor">Clean twice a week,</text><text x="1912" y="739.0" font-size="11.5" text-anchor="middle" fill="currentColor">log issues</text><rect x="2008" y="473" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="2072" y="501.0" font-size="11.5" text-anchor="middle" fill="currentColor">Monthly invoice in</text><text x="2072" y="515.0" font-size="11.5" text-anchor="middle" fill="currentColor">advance</text><rect x="2168" y="249" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="2232" y="277.0" font-size="11.5" text-anchor="middle" fill="currentColor">Renewal check, 30</text><text x="2232" y="291.0" font-size="11.5" text-anchor="middle" fill="currentColor">days out</text><polygon points="2392.0,257.0 2415.0,280.0 2392.0,303.0 2369.0,280.0" style="fill:var(--gate,#ffd84a)" stroke="currentColor" stroke-width="1.4"/><path d="M2386.0,274.0 L2398.0,286.0 M2398.0,274.0 L2386.0,286.0" stroke="#14211c" stroke-width="2.4"/><text x="2392" y="249.0" font-size="11" text-anchor="middle" font-weight="600" fill="currentColor">Extend?</text><rect x="2488" y="697" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="2552" y="725.0" font-size="11.5" text-anchor="middle" fill="currentColor">Move-out</text><text x="2552" y="739.0" font-size="11.5" text-anchor="middle" fill="currentColor">inspection, photos</text><rect x="2648" y="473" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="2712" y="501.0" font-size="11.5" text-anchor="middle" fill="currentColor">Refund deposit</text><text x="2712" y="515.0" font-size="11.5" text-anchor="middle" fill="currentColor">minus damages</text><rect x="2808" y="249" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="2872" y="270.0" font-size="11.5" text-anchor="middle" fill="currentColor">Review, HR</text><text x="2872" y="284.0" font-size="11.5" text-anchor="middle" fill="currentColor">referral, home</text><text x="2872" y="298.0" font-size="11.5" text-anchor="middle" fill="currentColor">Ready</text><circle cx="3032.0" cy="280.0" r="17" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="3.2"/><text x="3032" y="312.0" font-size="11" text-anchor="middle" fill="currentColor">Stay closed</text></svg></div><figcaption>SOP 4: Corporate stay, request to move-out. Swimlanes show who does each step; yellow diamonds are decisions. Scroll sideways on small screens.<span class="copies"><button type="button" data-copy="bpmn-p4">Copy BPMN XML</button><button type="button" data-copy="mmd-p4">Copy Mermaid</button></span></figcaption></figure><script type="text/plain" id="bpmn-p4">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;bpmn:definitions xmlns:bpmn=&quot;http://www.omg.org/spec/BPMN/20100524/MODEL&quot; xmlns:bpmndi=&quot;http://www.omg.org/spec/BPMN/20100524/DI&quot; xmlns:dc=&quot;http://www.omg.org/spec/DD/20100524/DC&quot; xmlns:di=&quot;http://www.omg.org/spec/DD/20100524/DI&quot; id=&quot;defs_p4&quot; targetNamespace=&quot;https://altaliving.in/bpmn&quot; exporter=&quot;Alta Living playbook builder&quot; exporterVersion=&quot;0.1&quot;&gt;
+  &lt;bpmn:collaboration id=&quot;p4_collab&quot;&gt;
+    &lt;bpmn:participant id=&quot;p4_pool&quot; name=&quot;SOP 4: Corporate stay, request to move-out&quot; processRef=&quot;p4_process&quot; /&gt;
+  &lt;/bpmn:collaboration&gt;
+  &lt;bpmn:process id=&quot;p4_process&quot; name=&quot;SOP 4: Corporate stay, request to move-out&quot; isExecutable=&quot;false&quot;&gt;
+    &lt;bpmn:laneSet id=&quot;p4_lanes&quot;&gt;
+      &lt;bpmn:lane id=&quot;p4_lane_guest&quot; name=&quot;Employee / HR&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;p4_s&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p4_t7&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;p4_lane_dev&quot; name=&quot;Harshita (portal)&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;p4_t1&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;p4_lane_founder&quot; name=&quot;Keerthan (ops)&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;p4_g1&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p4_g2&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p4_t2&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p4_t3&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p4_t6&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p4_t10&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p4_g4&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p4_t13&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p4_e&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;p4_lane_cfo&quot; name=&quot;Shruti (CFO)&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;p4_t4&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p4_g3&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p4_e0&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p4_t9&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p4_t12&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;p4_lane_hk&quot; name=&quot;Housekeeping&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;p4_t5&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p4_t8&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p4_t11&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+    &lt;/bpmn:laneSet&gt;
+    &lt;bpmn:startEvent id=&quot;p4_s&quot; name=&quot;Home request&quot;&gt;
+      &lt;bpmn:outgoing&gt;p4_f0&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:startEvent&gt;
+    &lt;bpmn:task id=&quot;p4_t1&quot; name=&quot;Log request: dates, area, payer&quot;&gt;
+      &lt;bpmn:incoming&gt;p4_f0&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p4_f1&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;p4_g1&quot; name=&quot;Alta home ready in 48h?&quot;&gt;
+      &lt;bpmn:incoming&gt;p4_f1&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p4_f2&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;p4_f3&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:exclusiveGateway&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;p4_g2&quot; name=&quot;Partner home ready in 48h?&quot;&gt;
+      &lt;bpmn:incoming&gt;p4_f3&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p4_f4&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;p4_f5&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:exclusiveGateway&gt;
+    &lt;bpmn:task id=&quot;p4_t2&quot; name=&quot;Quote move-in within 7 days&quot;&gt;
+      &lt;bpmn:incoming&gt;p4_f5&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p4_f6&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p4_t3&quot; name=&quot;Allocate home, confirm in writing&quot;&gt;
+      &lt;bpmn:incoming&gt;p4_f2&lt;/bpmn:incoming&gt;
+      &lt;bpmn:incoming&gt;p4_f4&lt;/bpmn:incoming&gt;
+      &lt;bpmn:incoming&gt;p4_f6&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p4_f7&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p4_t4&quot; name=&quot;Invoice 1st month + deposit&quot;&gt;
+      &lt;bpmn:incoming&gt;p4_f7&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p4_f8&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;p4_g3&quot; name=&quot;Paid within 24h?&quot;&gt;
+      &lt;bpmn:incoming&gt;p4_f8&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p4_f9&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;p4_f10&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:exclusiveGateway&gt;
+    &lt;bpmn:endEvent id=&quot;p4_e0&quot; name=&quot;Release the hold&quot;&gt;
+      &lt;bpmn:incoming&gt;p4_f9&lt;/bpmn:incoming&gt;
+    &lt;/bpmn:endEvent&gt;
+    &lt;bpmn:task id=&quot;p4_t5&quot; name=&quot;Pre-arrival clean, photos&quot;&gt;
+      &lt;bpmn:incoming&gt;p4_f10&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p4_f11&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p4_t6&quot; name=&quot;Send check-in details&quot;&gt;
+      &lt;bpmn:incoming&gt;p4_f11&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p4_f12&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p4_t7&quot; name=&quot;Move in&quot;&gt;
+      &lt;bpmn:incoming&gt;p4_f12&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p4_f13&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p4_t8&quot; name=&quot;Clean twice a week, log issues&quot;&gt;
+      &lt;bpmn:incoming&gt;p4_f13&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p4_f14&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p4_t9&quot; name=&quot;Monthly invoice in advance&quot;&gt;
+      &lt;bpmn:incoming&gt;p4_f14&lt;/bpmn:incoming&gt;
+      &lt;bpmn:incoming&gt;p4_f17&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p4_f15&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p4_t10&quot; name=&quot;Renewal check, 30 days out&quot;&gt;
+      &lt;bpmn:incoming&gt;p4_f15&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p4_f16&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;p4_g4&quot; name=&quot;Extend?&quot;&gt;
+      &lt;bpmn:incoming&gt;p4_f16&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p4_f17&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;p4_f18&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:exclusiveGateway&gt;
+    &lt;bpmn:task id=&quot;p4_t11&quot; name=&quot;Move-out inspection, photos&quot;&gt;
+      &lt;bpmn:incoming&gt;p4_f18&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p4_f19&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p4_t12&quot; name=&quot;Refund deposit minus damages&quot;&gt;
+      &lt;bpmn:incoming&gt;p4_f19&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p4_f20&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p4_t13&quot; name=&quot;Review, HR referral, home Ready&quot;&gt;
+      &lt;bpmn:incoming&gt;p4_f20&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p4_f21&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:endEvent id=&quot;p4_e&quot; name=&quot;Stay closed&quot;&gt;
+      &lt;bpmn:incoming&gt;p4_f21&lt;/bpmn:incoming&gt;
+    &lt;/bpmn:endEvent&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p4_f0&quot; sourceRef=&quot;p4_s&quot; targetRef=&quot;p4_t1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p4_f1&quot; sourceRef=&quot;p4_t1&quot; targetRef=&quot;p4_g1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p4_f2&quot; name=&quot;Yes&quot; sourceRef=&quot;p4_g1&quot; targetRef=&quot;p4_t3&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p4_f3&quot; name=&quot;No&quot; sourceRef=&quot;p4_g1&quot; targetRef=&quot;p4_g2&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p4_f4&quot; name=&quot;Yes&quot; sourceRef=&quot;p4_g2&quot; targetRef=&quot;p4_t3&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p4_f5&quot; name=&quot;No&quot; sourceRef=&quot;p4_g2&quot; targetRef=&quot;p4_t2&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p4_f6&quot; sourceRef=&quot;p4_t2&quot; targetRef=&quot;p4_t3&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p4_f7&quot; sourceRef=&quot;p4_t3&quot; targetRef=&quot;p4_t4&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p4_f8&quot; sourceRef=&quot;p4_t4&quot; targetRef=&quot;p4_g3&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p4_f9&quot; name=&quot;No&quot; sourceRef=&quot;p4_g3&quot; targetRef=&quot;p4_e0&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p4_f10&quot; name=&quot;Yes&quot; sourceRef=&quot;p4_g3&quot; targetRef=&quot;p4_t5&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p4_f11&quot; sourceRef=&quot;p4_t5&quot; targetRef=&quot;p4_t6&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p4_f12&quot; sourceRef=&quot;p4_t6&quot; targetRef=&quot;p4_t7&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p4_f13&quot; sourceRef=&quot;p4_t7&quot; targetRef=&quot;p4_t8&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p4_f14&quot; sourceRef=&quot;p4_t8&quot; targetRef=&quot;p4_t9&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p4_f15&quot; sourceRef=&quot;p4_t9&quot; targetRef=&quot;p4_t10&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p4_f16&quot; sourceRef=&quot;p4_t10&quot; targetRef=&quot;p4_g4&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p4_f17&quot; name=&quot;Yes&quot; sourceRef=&quot;p4_g4&quot; targetRef=&quot;p4_t9&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p4_f18&quot; name=&quot;No&quot; sourceRef=&quot;p4_g4&quot; targetRef=&quot;p4_t11&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p4_f19&quot; sourceRef=&quot;p4_t11&quot; targetRef=&quot;p4_t12&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p4_f20&quot; sourceRef=&quot;p4_t12&quot; targetRef=&quot;p4_t13&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p4_f21&quot; sourceRef=&quot;p4_t13&quot; targetRef=&quot;p4_e&quot; /&gt;
+  &lt;/bpmn:process&gt;
+  &lt;bpmndi:BPMNDiagram id=&quot;p4_diagram&quot;&gt;&lt;bpmndi:BPMNPlane id=&quot;p4_plane&quot; bpmnElement=&quot;p4_collab&quot;&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_pool_di&quot; bpmnElement=&quot;p4_pool&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;0&quot; y=&quot;0&quot; width=&quot;3122&quot; height=&quot;784&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_lane_guest_di&quot; bpmnElement=&quot;p4_lane_guest&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;0&quot; width=&quot;3092&quot; height=&quot;112&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_lane_dev_di&quot; bpmnElement=&quot;p4_lane_dev&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;112&quot; width=&quot;3092&quot; height=&quot;112&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_lane_founder_di&quot; bpmnElement=&quot;p4_lane_founder&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;224&quot; width=&quot;3092&quot; height=&quot;224&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_lane_cfo_di&quot; bpmnElement=&quot;p4_lane_cfo&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;448&quot; width=&quot;3092&quot; height=&quot;224&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_lane_hk_di&quot; bpmnElement=&quot;p4_lane_hk&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;672&quot; width=&quot;3092&quot; height=&quot;112&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_s_di&quot; bpmnElement=&quot;p4_s&quot;&gt;&lt;dc:Bounds x=&quot;135&quot; y=&quot;39&quot; width=&quot;34&quot; height=&quot;34&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_t1_di&quot; bpmnElement=&quot;p4_t1&quot;&gt;&lt;dc:Bounds x=&quot;248&quot; y=&quot;137&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_g1_di&quot; bpmnElement=&quot;p4_g1&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;449&quot; y=&quot;257&quot; width=&quot;46&quot; height=&quot;46&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_g2_di&quot; bpmnElement=&quot;p4_g2&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;609&quot; y=&quot;369&quot; width=&quot;46&quot; height=&quot;46&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_t2_di&quot; bpmnElement=&quot;p4_t2&quot;&gt;&lt;dc:Bounds x=&quot;728&quot; y=&quot;361&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_t3_di&quot; bpmnElement=&quot;p4_t3&quot;&gt;&lt;dc:Bounds x=&quot;888&quot; y=&quot;249&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_t4_di&quot; bpmnElement=&quot;p4_t4&quot;&gt;&lt;dc:Bounds x=&quot;1048&quot; y=&quot;473&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_g3_di&quot; bpmnElement=&quot;p4_g3&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;1249&quot; y=&quot;481&quot; width=&quot;46&quot; height=&quot;46&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_e0_di&quot; bpmnElement=&quot;p4_e0&quot;&gt;&lt;dc:Bounds x=&quot;1255&quot; y=&quot;599&quot; width=&quot;34&quot; height=&quot;34&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_t5_di&quot; bpmnElement=&quot;p4_t5&quot;&gt;&lt;dc:Bounds x=&quot;1368&quot; y=&quot;697&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_t6_di&quot; bpmnElement=&quot;p4_t6&quot;&gt;&lt;dc:Bounds x=&quot;1528&quot; y=&quot;249&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_t7_di&quot; bpmnElement=&quot;p4_t7&quot;&gt;&lt;dc:Bounds x=&quot;1688&quot; y=&quot;25&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_t8_di&quot; bpmnElement=&quot;p4_t8&quot;&gt;&lt;dc:Bounds x=&quot;1848&quot; y=&quot;697&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_t9_di&quot; bpmnElement=&quot;p4_t9&quot;&gt;&lt;dc:Bounds x=&quot;2008&quot; y=&quot;473&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_t10_di&quot; bpmnElement=&quot;p4_t10&quot;&gt;&lt;dc:Bounds x=&quot;2168&quot; y=&quot;249&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_g4_di&quot; bpmnElement=&quot;p4_g4&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;2369&quot; y=&quot;257&quot; width=&quot;46&quot; height=&quot;46&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_t11_di&quot; bpmnElement=&quot;p4_t11&quot;&gt;&lt;dc:Bounds x=&quot;2488&quot; y=&quot;697&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_t12_di&quot; bpmnElement=&quot;p4_t12&quot;&gt;&lt;dc:Bounds x=&quot;2648&quot; y=&quot;473&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_t13_di&quot; bpmnElement=&quot;p4_t13&quot;&gt;&lt;dc:Bounds x=&quot;2808&quot; y=&quot;249&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p4_e_di&quot; bpmnElement=&quot;p4_e&quot;&gt;&lt;dc:Bounds x=&quot;3015&quot; y=&quot;263&quot; width=&quot;34&quot; height=&quot;34&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p4_f0_di&quot; bpmnElement=&quot;p4_f0&quot;&gt;&lt;di:waypoint x=&quot;169&quot; y=&quot;56&quot; /&gt;&lt;di:waypoint x=&quot;232&quot; y=&quot;56&quot; /&gt;&lt;di:waypoint x=&quot;232&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;248&quot; y=&quot;168&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p4_f1_di&quot; bpmnElement=&quot;p4_f1&quot;&gt;&lt;di:waypoint x=&quot;376&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;392&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;392&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;449&quot; y=&quot;280&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p4_f2_di&quot; bpmnElement=&quot;p4_f2&quot;&gt;&lt;di:waypoint x=&quot;495&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;888&quot; y=&quot;280&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p4_f3_di&quot; bpmnElement=&quot;p4_f3&quot;&gt;&lt;di:waypoint x=&quot;472&quot; y=&quot;303&quot; /&gt;&lt;di:waypoint x=&quot;472&quot; y=&quot;392&quot; /&gt;&lt;di:waypoint x=&quot;609&quot; y=&quot;392&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p4_f4_di&quot; bpmnElement=&quot;p4_f4&quot;&gt;&lt;di:waypoint x=&quot;632&quot; y=&quot;369&quot; /&gt;&lt;di:waypoint x=&quot;632&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;888&quot; y=&quot;280&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p4_f5_di&quot; bpmnElement=&quot;p4_f5&quot;&gt;&lt;di:waypoint x=&quot;655&quot; y=&quot;392&quot; /&gt;&lt;di:waypoint x=&quot;728&quot; y=&quot;392&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p4_f6_di&quot; bpmnElement=&quot;p4_f6&quot;&gt;&lt;di:waypoint x=&quot;856&quot; y=&quot;392&quot; /&gt;&lt;di:waypoint x=&quot;872&quot; y=&quot;392&quot; /&gt;&lt;di:waypoint x=&quot;872&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;888&quot; y=&quot;280&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p4_f7_di&quot; bpmnElement=&quot;p4_f7&quot;&gt;&lt;di:waypoint x=&quot;1016&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;1032&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;1032&quot; y=&quot;504&quot; /&gt;&lt;di:waypoint x=&quot;1048&quot; y=&quot;504&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p4_f8_di&quot; bpmnElement=&quot;p4_f8&quot;&gt;&lt;di:waypoint x=&quot;1176&quot; y=&quot;504&quot; /&gt;&lt;di:waypoint x=&quot;1249&quot; y=&quot;504&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p4_f9_di&quot; bpmnElement=&quot;p4_f9&quot;&gt;&lt;di:waypoint x=&quot;1272&quot; y=&quot;527&quot; /&gt;&lt;di:waypoint x=&quot;1272&quot; y=&quot;599&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p4_f10_di&quot; bpmnElement=&quot;p4_f10&quot;&gt;&lt;di:waypoint x=&quot;1295&quot; y=&quot;504&quot; /&gt;&lt;di:waypoint x=&quot;1352&quot; y=&quot;504&quot; /&gt;&lt;di:waypoint x=&quot;1352&quot; y=&quot;728&quot; /&gt;&lt;di:waypoint x=&quot;1368&quot; y=&quot;728&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p4_f11_di&quot; bpmnElement=&quot;p4_f11&quot;&gt;&lt;di:waypoint x=&quot;1496&quot; y=&quot;728&quot; /&gt;&lt;di:waypoint x=&quot;1512&quot; y=&quot;728&quot; /&gt;&lt;di:waypoint x=&quot;1512&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;1528&quot; y=&quot;280&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p4_f12_di&quot; bpmnElement=&quot;p4_f12&quot;&gt;&lt;di:waypoint x=&quot;1656&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;1672&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;1672&quot; y=&quot;56&quot; /&gt;&lt;di:waypoint x=&quot;1688&quot; y=&quot;56&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p4_f13_di&quot; bpmnElement=&quot;p4_f13&quot;&gt;&lt;di:waypoint x=&quot;1816&quot; y=&quot;56&quot; /&gt;&lt;di:waypoint x=&quot;1832&quot; y=&quot;56&quot; /&gt;&lt;di:waypoint x=&quot;1832&quot; y=&quot;728&quot; /&gt;&lt;di:waypoint x=&quot;1848&quot; y=&quot;728&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p4_f14_di&quot; bpmnElement=&quot;p4_f14&quot;&gt;&lt;di:waypoint x=&quot;1976&quot; y=&quot;728&quot; /&gt;&lt;di:waypoint x=&quot;1992&quot; y=&quot;728&quot; /&gt;&lt;di:waypoint x=&quot;1992&quot; y=&quot;504&quot; /&gt;&lt;di:waypoint x=&quot;2008&quot; y=&quot;504&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p4_f15_di&quot; bpmnElement=&quot;p4_f15&quot;&gt;&lt;di:waypoint x=&quot;2136&quot; y=&quot;504&quot; /&gt;&lt;di:waypoint x=&quot;2152&quot; y=&quot;504&quot; /&gt;&lt;di:waypoint x=&quot;2152&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;2168&quot; y=&quot;280&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p4_f16_di&quot; bpmnElement=&quot;p4_f16&quot;&gt;&lt;di:waypoint x=&quot;2296&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;2369&quot; y=&quot;280&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p4_f17_di&quot; bpmnElement=&quot;p4_f17&quot;&gt;&lt;di:waypoint x=&quot;2392&quot; y=&quot;303&quot; /&gt;&lt;di:waypoint x=&quot;2392&quot; y=&quot;660&quot; /&gt;&lt;di:waypoint x=&quot;2072&quot; y=&quot;660&quot; /&gt;&lt;di:waypoint x=&quot;2072&quot; y=&quot;535&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p4_f18_di&quot; bpmnElement=&quot;p4_f18&quot;&gt;&lt;di:waypoint x=&quot;2415&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;2472&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;2472&quot; y=&quot;728&quot; /&gt;&lt;di:waypoint x=&quot;2488&quot; y=&quot;728&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p4_f19_di&quot; bpmnElement=&quot;p4_f19&quot;&gt;&lt;di:waypoint x=&quot;2616&quot; y=&quot;728&quot; /&gt;&lt;di:waypoint x=&quot;2632&quot; y=&quot;728&quot; /&gt;&lt;di:waypoint x=&quot;2632&quot; y=&quot;504&quot; /&gt;&lt;di:waypoint x=&quot;2648&quot; y=&quot;504&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p4_f20_di&quot; bpmnElement=&quot;p4_f20&quot;&gt;&lt;di:waypoint x=&quot;2776&quot; y=&quot;504&quot; /&gt;&lt;di:waypoint x=&quot;2792&quot; y=&quot;504&quot; /&gt;&lt;di:waypoint x=&quot;2792&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;2808&quot; y=&quot;280&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p4_f21_di&quot; bpmnElement=&quot;p4_f21&quot;&gt;&lt;di:waypoint x=&quot;2936&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;3015&quot; y=&quot;280&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+  &lt;/bpmndi:BPMNPlane&gt;&lt;/bpmndi:BPMNDiagram&gt;
+&lt;/bpmn:definitions&gt;
+</script><script type="text/plain" id="mmd-p4">flowchart LR
+  subgraph guest[&quot;Employee / HR&quot;]
+    direction LR
+    s_guest((&quot;Home request&quot;))
+    t7_guest[&quot;Move in&quot;]
+  end
+  subgraph dev[&quot;Harshita (portal)&quot;]
+    direction LR
+    t1_dev[&quot;Log request: dates, area, payer&quot;]
+  end
+  subgraph founder[&quot;Keerthan (ops)&quot;]
+    direction LR
+    g1_founder{&quot;Alta home ready in 48h?&quot;}
+    g2_founder{&quot;Partner home ready in 48h?&quot;}
+    t2_founder[&quot;Quote move-in within 7 days&quot;]
+    t3_founder[&quot;Allocate home, confirm in writing&quot;]
+    t6_founder[&quot;Send check-in details&quot;]
+    t10_founder[&quot;Renewal check, 30 days out&quot;]
+    g4_founder{&quot;Extend?&quot;}
+    t13_founder[&quot;Review, HR referral, home Ready&quot;]
+    e_founder(((&quot;Stay closed&quot;)))
+  end
+  subgraph cfo[&quot;Shruti (CFO)&quot;]
+    direction LR
+    t4_cfo[&quot;Invoice 1st month + deposit&quot;]
+    g3_cfo{&quot;Paid within 24h?&quot;}
+    e0_cfo(((&quot;Release the hold&quot;)))
+    t9_cfo[&quot;Monthly invoice in advance&quot;]
+    t12_cfo[&quot;Refund deposit minus damages&quot;]
+  end
+  subgraph hk[&quot;Housekeeping&quot;]
+    direction LR
+    t5_hk[&quot;Pre-arrival clean, photos&quot;]
+    t8_hk[&quot;Clean twice a week, log issues&quot;]
+    t11_hk[&quot;Move-out inspection, photos&quot;]
+  end
+  s_guest --&gt; t1_dev
+  t1_dev --&gt; g1_founder
+  g1_founder --&gt;|Yes| t3_founder
+  g1_founder --&gt;|No| g2_founder
+  g2_founder --&gt;|Yes| t3_founder
+  g2_founder --&gt;|No| t2_founder
+  t2_founder --&gt; t3_founder
+  t3_founder --&gt; t4_cfo
+  t4_cfo --&gt; g3_cfo
+  g3_cfo --&gt;|No| e0_cfo
+  g3_cfo --&gt;|Yes| t5_hk
+  t5_hk --&gt; t6_founder
+  t6_founder --&gt; t7_guest
+  t7_guest --&gt; t8_hk
+  t8_hk --&gt; t9_cfo
+  t9_cfo --&gt; t10_founder
+  t10_founder --&gt; g4_founder
+  g4_founder --&gt;|Yes| t9_cfo
+  g4_founder --&gt;|No| t11_hk
+  t11_hk --&gt; t12_cfo
+  t12_cfo --&gt; t13_founder
+  t13_founder --&gt; e_founder</script>
+<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Who</th><th>Step</th><th>Output</th></tr></thead><tbody><tr><td class="n">1</td><td>Harshita (portal)</td><td>Log the request: dates, budget, area, company, payer</td><td>Request ID</td></tr><tr><td class="n">2</td><td>Keerthan</td><td>Check Alta homes ready within 48 hours. If none, check partner homes</td><td>Match</td></tr><tr><td class="n">3</td><td>Keerthan</td><td>If nothing is ready, quote a move-in date within 7 days from the pipeline</td><td>Date offered</td></tr><tr><td class="n">4</td><td>Keerthan</td><td>Allocate the home and confirm in writing to the guest and HR</td><td>Booking confirmed</td></tr><tr><td class="n">5</td><td>Shruti</td><td>Invoice the first month plus deposit (1 month for 1–2 month stays, 2 months for 3+ month stays) to the payer</td><td>Invoice</td></tr><tr><td class="n">6</td><td>Shruti</td><td>If unpaid within 24 hours, release the hold</td><td>Paid / released</td></tr><tr><td class="n">7</td><td>Housekeeping</td><td>Pre-arrival clean, checklist and photos</td><td>Ready photos</td></tr><tr><td class="n">8</td><td>Keerthan</td><td>Send check-in details: lock code, house guide, ID form</td><td>Check-in sent</td></tr><tr><td class="n">9</td><td>Guest</td><td>Move in</td><td>Stay starts</td></tr><tr><td class="n">10</td><td>Housekeeping</td><td>Clean twice a week. Log any issue the same day</td><td>Cleaning log</td></tr><tr><td class="n">11</td><td>Shruti</td><td>Invoice monthly in advance</td><td>Invoice</td></tr><tr><td class="n">12</td><td>Keerthan</td><td>Renewal check 30 days before the end date. If they extend, issue a new term and invoice</td><td>Extend / exit</td></tr><tr><td class="n">13</td><td>Housekeeping</td><td>Move-out inspection with photos against move-in photos</td><td>Damage list</td></tr><tr><td class="n">14</td><td>Shruti</td><td>Refund the deposit minus documented damages within 7 days</td><td>Refund</td></tr><tr><td class="n">15</td><td>Keerthan</td><td>Ask for a review and an HR referral. Set the home back to Ready</td><td>Home Ready</td></tr></tbody></table></div>
+<p><strong>Issue response <span class="prop">proposed</span>:</strong> urgent (no water, no power, lock failure) is acknowledged in 30 minutes and fixed in 4 hours. Everything else is fixed in 48 hours.</p>
+<p><strong>Track:</strong> request to move-in time, share of requests met within 48 hours, vacancy days between stays, extension rate, issues per stay.</p>
+</section><section class="band" id="sop-5-monthly-money-cycle"><h2>SOP 5: Monthly money cycle</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Owner</th><th>Trigger</th><th>Done when</th><th>Target time</th></tr></thead><tbody><tr><td>Shruti</td><td>25th of every month (invoice run)</td><td>Every unit has a P&amp;L, owners and partners are paid, and GST is filed</td><td>Last working day</td></tr></tbody></table></div>
+<figure class="proc"><div class="scroll diag"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2162 672" width="2162" height="672" role="img" aria-label="SOP 5: Monthly money cycle: swimlane process diagram" font-family="Inter, system-ui, sans-serif" color="#14211c"><defs><marker id="arr-p5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect x="0.5" y="0.5" width="2161" height="671" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-opacity=".5"/><text transform="translate(19,336) rotate(-90)" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">Alta Living</text><rect x="30" y="0.5" width="34" height="111" style="fill:var(--lane-ext,#f4f2ee)"/><rect x="64" y="0.5" width="2098" height="111" style="fill:var(--lane-ext,#f4f2ee)" fill-opacity=".35"/><line x1="30" y1="112.0" x2="2162" y2="112.0" stroke="currentColor" stroke-opacity=".35"/><text transform="translate(51,56) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Payer (company / employee)</text><rect x="30" y="112.5" width="34" height="111" style="fill:var(--lane-sales,#fdf1d2)"/><rect x="64" y="112.5" width="2098" height="111" style="fill:var(--lane-sales,#fdf1d2)" fill-opacity=".35"/><line x1="30" y1="224.0" x2="2162" y2="224.0" stroke="currentColor" stroke-opacity=".35"/><text transform="translate(51,168) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Hitanshu (Sales)</text><rect x="30" y="224.5" width="34" height="111" style="fill:var(--lane-cfo,#e8ecf8)"/><rect x="64" y="224.5" width="2098" height="111" style="fill:var(--lane-cfo,#e8ecf8)" fill-opacity=".35"/><line x1="30" y1="336.0" x2="2162" y2="336.0" stroke="currentColor" stroke-opacity=".35"/><text transform="translate(51,280) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Shruti (CFO)</text><rect x="30" y="336.5" width="34" height="223" style="fill:var(--lane-founder,#e3efe9)"/><rect x="64" y="336.5" width="2098" height="223" style="fill:var(--lane-founder,#e3efe9)" fill-opacity=".35"/><line x1="30" y1="560.0" x2="2162" y2="560.0" stroke="currentColor" stroke-opacity=".35"/><text transform="translate(51,448) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Keerthan (Founder)</text><rect x="30" y="560.5" width="34" height="111" style="fill:var(--lane-ext,#f4f2ee)"/><rect x="64" y="560.5" width="2098" height="111" style="fill:var(--lane-ext,#f4f2ee)" fill-opacity=".35"/><line x1="30" y1="672.0" x2="2162" y2="672.0" stroke="currentColor" stroke-opacity=".35"/><text transform="translate(51,616) rotate(-90)" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Owners and partners</text><line x1="30" y1="0" x2="30" y2="672" stroke="currentColor" stroke-opacity=".5"/><polyline points="169.0,280.0 248.0,280.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p5)"/><polyline points="376.0,280.0 392.0,280.0 392.0,56.0 408.0,56.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p5)"/><polyline points="536.0,56.0 552.0,56.0 552.0,280.0 609.0,280.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p5)"/><polyline points="655.0,280.0 888.0,280.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p5)"/><text x="661" y="273" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">Yes</text><polyline points="632.0,257.0 632.0,168.0 728.0,168.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p5)"/><text x="638" y="251" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">No</text><polyline points="856.0,168.0 872.0,168.0 872.0,280.0 888.0,280.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p5)"/><polyline points="1016.0,280.0 1048.0,280.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p5)"/><polyline points="1176.0,280.0 1192.0,280.0 1192.0,392.0 1208.0,392.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p5)"/><polyline points="1336.0,392.0 1409.0,392.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p5)"/><polyline points="1432.0,415.0 1432.0,473.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p5)"/><text x="1438" y="429" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">Yes</text><polyline points="1455.0,392.0 1512.0,392.0 1512.0,280.0 1528.0,280.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p5)"/><text x="1461" y="385" font-size="10.5" font-weight="600" text-anchor="start" style="fill:var(--flowlabel,#7a5200);stroke:var(--card,#ffffff)" paint-order="stroke" stroke-width="4" stroke-linejoin="round">No</text><polyline points="1496.0,504.0 1512.0,504.0 1512.0,280.0 1528.0,280.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p5)"/><polyline points="1656.0,280.0 1672.0,280.0 1672.0,616.0 1688.0,616.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p5)"/><polyline points="1816.0,616.0 1832.0,616.0 1832.0,280.0 1848.0,280.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p5)"/><polyline points="1976.0,280.0 2055.0,280.0" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-p5)"/><circle cx="152.0" cy="280.0" r="17" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.6"/><circle cx="152.0" cy="280.0" r="13" fill="none" stroke="currentColor"/><path d="M152.0,272.0 L152.0,280.0 L158.0,280.0" fill="none" stroke="currentColor" stroke-width="1.4"/><text x="152" y="312.0" font-size="11" text-anchor="middle" fill="currentColor">25th: invoice run</text><rect x="248" y="249" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="312" y="277.0" font-size="11.5" text-anchor="middle" fill="currentColor">Raise next month&#x27;s</text><text x="312" y="291.0" font-size="11.5" text-anchor="middle" fill="currentColor">invoices</text><rect x="408" y="25" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="472" y="60.0" font-size="11.5" text-anchor="middle" fill="currentColor">Pay by the 1st</text><polygon points="632.0,257.0 655.0,280.0 632.0,303.0 609.0,280.0" style="fill:var(--gate,#ffd84a)" stroke="currentColor" stroke-width="1.4"/><path d="M626.0,274.0 L638.0,286.0 M638.0,274.0 L626.0,286.0" stroke="#14211c" stroke-width="2.4"/><text x="632" y="318.0" font-size="11" text-anchor="middle" font-weight="600" fill="currentColor">Paid on time?</text><rect x="728" y="137" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="792" y="165.0" font-size="11.5" text-anchor="middle" fill="currentColor">Escalate to HR</text><text x="792" y="179.0" font-size="11.5" text-anchor="middle" fill="currentColor">contact</text><rect x="888" y="249" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="952" y="270.0" font-size="11.5" text-anchor="middle" fill="currentColor">5th: pay</text><text x="952" y="284.0" font-size="11.5" text-anchor="middle" fill="currentColor">housekeeping</text><text x="952" y="298.0" font-size="11.5" text-anchor="middle" fill="currentColor">salaries</text><rect x="1048" y="249" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1112" y="277.0" font-size="11.5" text-anchor="middle" fill="currentColor">Unit P&amp;L, ops cost</text><text x="1112" y="291.0" font-size="11.5" text-anchor="middle" fill="currentColor">5–7% before split</text><rect x="1208" y="361" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1272" y="396.0" font-size="11.5" text-anchor="middle" fill="currentColor">Review statements</text><polygon points="1432.0,369.0 1455.0,392.0 1432.0,415.0 1409.0,392.0" style="fill:var(--gate,#ffd84a)" stroke="currentColor" stroke-width="1.4"/><path d="M1426.0,386.0 L1438.0,398.0 M1438.0,386.0 L1426.0,398.0" stroke="#14211c" stroke-width="2.4"/><text x="1432" y="361.0" font-size="11" text-anchor="middle" font-weight="600" fill="currentColor">Unit below target?</text><rect x="1368" y="473" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1432" y="501.0" font-size="11.5" text-anchor="middle" fill="currentColor">Fix plan: price,</text><text x="1432" y="515.0" font-size="11.5" text-anchor="middle" fill="currentColor">cost or exit</text><rect x="1528" y="249" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1592" y="270.0" font-size="11.5" text-anchor="middle" fill="currentColor">10th: owner</text><text x="1592" y="284.0" font-size="11.5" text-anchor="middle" fill="currentColor">payouts, partner</text><text x="1592" y="298.0" font-size="11.5" text-anchor="middle" fill="currentColor">commission</text><rect x="1688" y="585" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1752" y="613.0" font-size="11.5" text-anchor="middle" fill="currentColor">Receive statement</text><text x="1752" y="627.0" font-size="11.5" text-anchor="middle" fill="currentColor">and payout</text><rect x="1848" y="249" width="128" height="62" rx="9" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="1.4"/><text x="1912" y="277.0" font-size="11.5" text-anchor="middle" fill="currentColor">Leased-unit rent,</text><text x="1912" y="291.0" font-size="11.5" text-anchor="middle" fill="currentColor">GST, close</text><circle cx="2072.0" cy="280.0" r="17" style="fill:var(--card,#ffffff)" stroke="currentColor" stroke-width="3.2"/><text x="2072" y="312.0" font-size="11" text-anchor="middle" fill="currentColor">Month closed</text></svg></div><figcaption>SOP 5: Monthly money cycle. Swimlanes show who does each step; yellow diamonds are decisions. Scroll sideways on small screens.<span class="copies"><button type="button" data-copy="bpmn-p5">Copy BPMN XML</button><button type="button" data-copy="mmd-p5">Copy Mermaid</button></span></figcaption></figure><script type="text/plain" id="bpmn-p5">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;bpmn:definitions xmlns:bpmn=&quot;http://www.omg.org/spec/BPMN/20100524/MODEL&quot; xmlns:bpmndi=&quot;http://www.omg.org/spec/BPMN/20100524/DI&quot; xmlns:dc=&quot;http://www.omg.org/spec/DD/20100524/DC&quot; xmlns:di=&quot;http://www.omg.org/spec/DD/20100524/DI&quot; id=&quot;defs_p5&quot; targetNamespace=&quot;https://altaliving.in/bpmn&quot; exporter=&quot;Alta Living playbook builder&quot; exporterVersion=&quot;0.1&quot;&gt;
+  &lt;bpmn:collaboration id=&quot;p5_collab&quot;&gt;
+    &lt;bpmn:participant id=&quot;p5_pool&quot; name=&quot;SOP 5: Monthly money cycle&quot; processRef=&quot;p5_process&quot; /&gt;
+  &lt;/bpmn:collaboration&gt;
+  &lt;bpmn:process id=&quot;p5_process&quot; name=&quot;SOP 5: Monthly money cycle&quot; isExecutable=&quot;false&quot;&gt;
+    &lt;bpmn:laneSet id=&quot;p5_lanes&quot;&gt;
+      &lt;bpmn:lane id=&quot;p5_lane_payer&quot; name=&quot;Payer (company / employee)&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;p5_t2&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;p5_lane_sales&quot; name=&quot;Hitanshu (Sales)&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;p5_t3&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;p5_lane_cfo&quot; name=&quot;Shruti (CFO)&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;p5_s&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p5_t1&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p5_g1&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p5_t4&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p5_t5&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p5_t8&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p5_t10&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p5_e&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;p5_lane_founder&quot; name=&quot;Keerthan (Founder)&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;p5_t6&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p5_g2&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;p5_t7&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;p5_lane_owner&quot; name=&quot;Owners and partners&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;p5_t9&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+    &lt;/bpmn:laneSet&gt;
+    &lt;bpmn:startEvent id=&quot;p5_s&quot; name=&quot;25th: invoice run&quot;&gt;
+      &lt;bpmn:outgoing&gt;p5_f0&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:timerEventDefinition id=&quot;p5_s_timer&quot;&gt;&lt;bpmn:timeCycle xsi:type=&quot;bpmn:tFormalExpression&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;&gt;R/P1M&lt;/bpmn:timeCycle&gt;&lt;/bpmn:timerEventDefinition&gt;
+    &lt;/bpmn:startEvent&gt;
+    &lt;bpmn:task id=&quot;p5_t1&quot; name=&quot;Raise next month&amp;#x27;s invoices&quot;&gt;
+      &lt;bpmn:incoming&gt;p5_f0&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p5_f1&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p5_t2&quot; name=&quot;Pay by the 1st&quot;&gt;
+      &lt;bpmn:incoming&gt;p5_f1&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p5_f2&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;p5_g1&quot; name=&quot;Paid on time?&quot;&gt;
+      &lt;bpmn:incoming&gt;p5_f2&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p5_f3&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;p5_f4&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:exclusiveGateway&gt;
+    &lt;bpmn:task id=&quot;p5_t3&quot; name=&quot;Escalate to HR contact&quot;&gt;
+      &lt;bpmn:incoming&gt;p5_f4&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p5_f5&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p5_t4&quot; name=&quot;5th: pay housekeeping salaries&quot;&gt;
+      &lt;bpmn:incoming&gt;p5_f3&lt;/bpmn:incoming&gt;
+      &lt;bpmn:incoming&gt;p5_f5&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p5_f6&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p5_t5&quot; name=&quot;Unit P&amp;amp;L, ops cost 5–7% before split&quot;&gt;
+      &lt;bpmn:incoming&gt;p5_f6&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p5_f7&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p5_t6&quot; name=&quot;Review statements&quot;&gt;
+      &lt;bpmn:incoming&gt;p5_f7&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p5_f8&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;p5_g2&quot; name=&quot;Unit below target?&quot;&gt;
+      &lt;bpmn:incoming&gt;p5_f8&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p5_f9&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;p5_f10&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:exclusiveGateway&gt;
+    &lt;bpmn:task id=&quot;p5_t7&quot; name=&quot;Fix plan: price, cost or exit&quot;&gt;
+      &lt;bpmn:incoming&gt;p5_f9&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p5_f11&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p5_t8&quot; name=&quot;10th: owner payouts, partner commission&quot;&gt;
+      &lt;bpmn:incoming&gt;p5_f10&lt;/bpmn:incoming&gt;
+      &lt;bpmn:incoming&gt;p5_f11&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p5_f12&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p5_t9&quot; name=&quot;Receive statement and payout&quot;&gt;
+      &lt;bpmn:incoming&gt;p5_f12&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p5_f13&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:task id=&quot;p5_t10&quot; name=&quot;Leased-unit rent, GST, close&quot;&gt;
+      &lt;bpmn:incoming&gt;p5_f13&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;p5_f14&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:task&gt;
+    &lt;bpmn:endEvent id=&quot;p5_e&quot; name=&quot;Month closed&quot;&gt;
+      &lt;bpmn:incoming&gt;p5_f14&lt;/bpmn:incoming&gt;
+    &lt;/bpmn:endEvent&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p5_f0&quot; sourceRef=&quot;p5_s&quot; targetRef=&quot;p5_t1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p5_f1&quot; sourceRef=&quot;p5_t1&quot; targetRef=&quot;p5_t2&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p5_f2&quot; sourceRef=&quot;p5_t2&quot; targetRef=&quot;p5_g1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p5_f3&quot; name=&quot;Yes&quot; sourceRef=&quot;p5_g1&quot; targetRef=&quot;p5_t4&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p5_f4&quot; name=&quot;No&quot; sourceRef=&quot;p5_g1&quot; targetRef=&quot;p5_t3&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p5_f5&quot; sourceRef=&quot;p5_t3&quot; targetRef=&quot;p5_t4&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p5_f6&quot; sourceRef=&quot;p5_t4&quot; targetRef=&quot;p5_t5&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p5_f7&quot; sourceRef=&quot;p5_t5&quot; targetRef=&quot;p5_t6&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p5_f8&quot; sourceRef=&quot;p5_t6&quot; targetRef=&quot;p5_g2&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p5_f9&quot; name=&quot;Yes&quot; sourceRef=&quot;p5_g2&quot; targetRef=&quot;p5_t7&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p5_f10&quot; name=&quot;No&quot; sourceRef=&quot;p5_g2&quot; targetRef=&quot;p5_t8&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p5_f11&quot; sourceRef=&quot;p5_t7&quot; targetRef=&quot;p5_t8&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p5_f12&quot; sourceRef=&quot;p5_t8&quot; targetRef=&quot;p5_t9&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p5_f13&quot; sourceRef=&quot;p5_t9&quot; targetRef=&quot;p5_t10&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;p5_f14&quot; sourceRef=&quot;p5_t10&quot; targetRef=&quot;p5_e&quot; /&gt;
+  &lt;/bpmn:process&gt;
+  &lt;bpmndi:BPMNDiagram id=&quot;p5_diagram&quot;&gt;&lt;bpmndi:BPMNPlane id=&quot;p5_plane&quot; bpmnElement=&quot;p5_collab&quot;&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p5_pool_di&quot; bpmnElement=&quot;p5_pool&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;0&quot; y=&quot;0&quot; width=&quot;2162&quot; height=&quot;672&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p5_lane_payer_di&quot; bpmnElement=&quot;p5_lane_payer&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;0&quot; width=&quot;2132&quot; height=&quot;112&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p5_lane_sales_di&quot; bpmnElement=&quot;p5_lane_sales&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;112&quot; width=&quot;2132&quot; height=&quot;112&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p5_lane_cfo_di&quot; bpmnElement=&quot;p5_lane_cfo&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;224&quot; width=&quot;2132&quot; height=&quot;112&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p5_lane_founder_di&quot; bpmnElement=&quot;p5_lane_founder&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;336&quot; width=&quot;2132&quot; height=&quot;224&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p5_lane_owner_di&quot; bpmnElement=&quot;p5_lane_owner&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;560&quot; width=&quot;2132&quot; height=&quot;112&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p5_s_di&quot; bpmnElement=&quot;p5_s&quot;&gt;&lt;dc:Bounds x=&quot;135&quot; y=&quot;263&quot; width=&quot;34&quot; height=&quot;34&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p5_t1_di&quot; bpmnElement=&quot;p5_t1&quot;&gt;&lt;dc:Bounds x=&quot;248&quot; y=&quot;249&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p5_t2_di&quot; bpmnElement=&quot;p5_t2&quot;&gt;&lt;dc:Bounds x=&quot;408&quot; y=&quot;25&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p5_g1_di&quot; bpmnElement=&quot;p5_g1&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;609&quot; y=&quot;257&quot; width=&quot;46&quot; height=&quot;46&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p5_t3_di&quot; bpmnElement=&quot;p5_t3&quot;&gt;&lt;dc:Bounds x=&quot;728&quot; y=&quot;137&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p5_t4_di&quot; bpmnElement=&quot;p5_t4&quot;&gt;&lt;dc:Bounds x=&quot;888&quot; y=&quot;249&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p5_t5_di&quot; bpmnElement=&quot;p5_t5&quot;&gt;&lt;dc:Bounds x=&quot;1048&quot; y=&quot;249&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p5_t6_di&quot; bpmnElement=&quot;p5_t6&quot;&gt;&lt;dc:Bounds x=&quot;1208&quot; y=&quot;361&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p5_g2_di&quot; bpmnElement=&quot;p5_g2&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;1409&quot; y=&quot;369&quot; width=&quot;46&quot; height=&quot;46&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p5_t7_di&quot; bpmnElement=&quot;p5_t7&quot;&gt;&lt;dc:Bounds x=&quot;1368&quot; y=&quot;473&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p5_t8_di&quot; bpmnElement=&quot;p5_t8&quot;&gt;&lt;dc:Bounds x=&quot;1528&quot; y=&quot;249&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p5_t9_di&quot; bpmnElement=&quot;p5_t9&quot;&gt;&lt;dc:Bounds x=&quot;1688&quot; y=&quot;585&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p5_t10_di&quot; bpmnElement=&quot;p5_t10&quot;&gt;&lt;dc:Bounds x=&quot;1848&quot; y=&quot;249&quot; width=&quot;128&quot; height=&quot;62&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;p5_e_di&quot; bpmnElement=&quot;p5_e&quot;&gt;&lt;dc:Bounds x=&quot;2055&quot; y=&quot;263&quot; width=&quot;34&quot; height=&quot;34&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p5_f0_di&quot; bpmnElement=&quot;p5_f0&quot;&gt;&lt;di:waypoint x=&quot;169&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;248&quot; y=&quot;280&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p5_f1_di&quot; bpmnElement=&quot;p5_f1&quot;&gt;&lt;di:waypoint x=&quot;376&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;392&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;392&quot; y=&quot;56&quot; /&gt;&lt;di:waypoint x=&quot;408&quot; y=&quot;56&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p5_f2_di&quot; bpmnElement=&quot;p5_f2&quot;&gt;&lt;di:waypoint x=&quot;536&quot; y=&quot;56&quot; /&gt;&lt;di:waypoint x=&quot;552&quot; y=&quot;56&quot; /&gt;&lt;di:waypoint x=&quot;552&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;609&quot; y=&quot;280&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p5_f3_di&quot; bpmnElement=&quot;p5_f3&quot;&gt;&lt;di:waypoint x=&quot;655&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;888&quot; y=&quot;280&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p5_f4_di&quot; bpmnElement=&quot;p5_f4&quot;&gt;&lt;di:waypoint x=&quot;632&quot; y=&quot;257&quot; /&gt;&lt;di:waypoint x=&quot;632&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;728&quot; y=&quot;168&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p5_f5_di&quot; bpmnElement=&quot;p5_f5&quot;&gt;&lt;di:waypoint x=&quot;856&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;872&quot; y=&quot;168&quot; /&gt;&lt;di:waypoint x=&quot;872&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;888&quot; y=&quot;280&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p5_f6_di&quot; bpmnElement=&quot;p5_f6&quot;&gt;&lt;di:waypoint x=&quot;1016&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;1048&quot; y=&quot;280&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p5_f7_di&quot; bpmnElement=&quot;p5_f7&quot;&gt;&lt;di:waypoint x=&quot;1176&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;1192&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;1192&quot; y=&quot;392&quot; /&gt;&lt;di:waypoint x=&quot;1208&quot; y=&quot;392&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p5_f8_di&quot; bpmnElement=&quot;p5_f8&quot;&gt;&lt;di:waypoint x=&quot;1336&quot; y=&quot;392&quot; /&gt;&lt;di:waypoint x=&quot;1409&quot; y=&quot;392&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p5_f9_di&quot; bpmnElement=&quot;p5_f9&quot;&gt;&lt;di:waypoint x=&quot;1432&quot; y=&quot;415&quot; /&gt;&lt;di:waypoint x=&quot;1432&quot; y=&quot;473&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p5_f10_di&quot; bpmnElement=&quot;p5_f10&quot;&gt;&lt;di:waypoint x=&quot;1455&quot; y=&quot;392&quot; /&gt;&lt;di:waypoint x=&quot;1512&quot; y=&quot;392&quot; /&gt;&lt;di:waypoint x=&quot;1512&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;1528&quot; y=&quot;280&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p5_f11_di&quot; bpmnElement=&quot;p5_f11&quot;&gt;&lt;di:waypoint x=&quot;1496&quot; y=&quot;504&quot; /&gt;&lt;di:waypoint x=&quot;1512&quot; y=&quot;504&quot; /&gt;&lt;di:waypoint x=&quot;1512&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;1528&quot; y=&quot;280&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p5_f12_di&quot; bpmnElement=&quot;p5_f12&quot;&gt;&lt;di:waypoint x=&quot;1656&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;1672&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;1672&quot; y=&quot;616&quot; /&gt;&lt;di:waypoint x=&quot;1688&quot; y=&quot;616&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p5_f13_di&quot; bpmnElement=&quot;p5_f13&quot;&gt;&lt;di:waypoint x=&quot;1816&quot; y=&quot;616&quot; /&gt;&lt;di:waypoint x=&quot;1832&quot; y=&quot;616&quot; /&gt;&lt;di:waypoint x=&quot;1832&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;1848&quot; y=&quot;280&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;p5_f14_di&quot; bpmnElement=&quot;p5_f14&quot;&gt;&lt;di:waypoint x=&quot;1976&quot; y=&quot;280&quot; /&gt;&lt;di:waypoint x=&quot;2055&quot; y=&quot;280&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+  &lt;/bpmndi:BPMNPlane&gt;&lt;/bpmndi:BPMNDiagram&gt;
+&lt;/bpmn:definitions&gt;
+</script><script type="text/plain" id="mmd-p5">flowchart LR
+  subgraph payer[&quot;Payer (company / employee)&quot;]
+    direction LR
+    t2_payer[&quot;Pay by the 1st&quot;]
+  end
+  subgraph sales[&quot;Hitanshu (Sales)&quot;]
+    direction LR
+    t3_sales[&quot;Escalate to HR contact&quot;]
+  end
+  subgraph cfo[&quot;Shruti (CFO)&quot;]
+    direction LR
+    s_cfo((&quot;25th: invoice run&quot;))
+    t1_cfo[&quot;Raise next month&#x27;s invoices&quot;]
+    g1_cfo{&quot;Paid on time?&quot;}
+    t4_cfo[&quot;5th: pay housekeeping salaries&quot;]
+    t5_cfo[&quot;Unit P&amp;L, ops cost 5–7% before split&quot;]
+    t8_cfo[&quot;10th: owner payouts, partner commission&quot;]
+    t10_cfo[&quot;Leased-unit rent, GST, close&quot;]
+    e_cfo(((&quot;Month closed&quot;)))
+  end
+  subgraph founder[&quot;Keerthan (Founder)&quot;]
+    direction LR
+    t6_founder[&quot;Review statements&quot;]
+    g2_founder{&quot;Unit below target?&quot;}
+    t7_founder[&quot;Fix plan: price, cost or exit&quot;]
+  end
+  subgraph owner[&quot;Owners and partners&quot;]
+    direction LR
+    t9_owner[&quot;Receive statement and payout&quot;]
+  end
+  s_cfo --&gt; t1_cfo
+  t1_cfo --&gt; t2_payer
+  t2_payer --&gt; g1_cfo
+  g1_cfo --&gt;|Yes| t4_cfo
+  g1_cfo --&gt;|No| t3_sales
+  t3_sales --&gt; t4_cfo
+  t4_cfo --&gt; t5_cfo
+  t5_cfo --&gt; t6_founder
+  t6_founder --&gt; g2_founder
+  g2_founder --&gt;|Yes| t7_founder
+  g2_founder --&gt;|No| t8_cfo
+  t7_founder --&gt; t8_cfo
+  t8_cfo --&gt; t9_owner
+  t9_owner --&gt; t10_cfo
+  t10_cfo --&gt; e_cfo</script>
+<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Who</th><th>Step</th><th>Output</th></tr></thead><tbody><tr><td class="n">1</td><td>Shruti</td><td>25th: raise next month&#x27;s invoices for each payer (company or employee)</td><td>Invoices sent</td></tr><tr><td class="n">2</td><td>Payer</td><td>Pay by the 1st</td><td>Payment</td></tr><tr><td class="n">3</td><td>Hitanshu</td><td>If late, escalate to the HR contact</td><td>Payment chased</td></tr><tr><td class="n">4</td><td>Shruti</td><td>5th: pay housekeeping salaries</td><td>Salaries paid</td></tr><tr><td class="n">5</td><td>Shruti</td><td>Unit P&amp;L: revenue minus costs, with ops manager cost (5–7%) taken before the split</td><td>P&amp;L per unit</td></tr><tr><td class="n">6</td><td>Keerthan</td><td>Review statements. If a unit is below target, set a fix plan: price, cost or exit</td><td>Fix plan</td></tr><tr><td class="n">7</td><td>Shruti</td><td>10th: owner payouts with statements. Settle partner commissions</td><td>Payouts done</td></tr><tr><td class="n">8</td><td>Owner / Partner</td><td>Receive the statement and payout</td><td>Statement</td></tr><tr><td class="n">9</td><td>Shruti</td><td>19th and 26th: rent on leased units. Month end: GST filing and close</td><td>Month closed</td></tr></tbody></table></div>
+<p><strong>Rule:</strong> every rupee lands in the Alta business account. No guest payments go to personal accounts.</p>
+<p><strong>Track:</strong> days to collect, margin per unit, monthly vs nightly margin (Shruti&#x27;s Dhandha School metric), payouts on time.</p>
+</section><section class="band" id="home-standard-spec"><h2>Home standard spec</h2>
+<p>A home has to pass this checklist before it&#x27;s listed, whether it&#x27;s an Alta home or a partner home.</p>
+<ul><li>Newer, well-designed building. Lift if the home is above the 2nd floor</li><li>1BHK or 2BHK, whole home, no overcrowding</li><li>Bed, mattress protector, 3 linen sets per bedroom, wardrobe</li><li>Couch, TV, work desk and chair</li><li>Fridge, washing machine, cooktop, basic kitchen kit</li><li>Wi-Fi (100 Mbps+ <strong><span class="prop">proposed</span></strong>), power backup</li><li>Smart lock or lockbox, with self check-in</li><li>AC if priced as AC</li><li>Photos of every room at setup, kept for move-out comparison</li></ul>
+</section><section class="band" id="0-to-1-the-first-4-weeks"><h2>0 to 1: the first 4 weeks</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Week</th><th>Keerthan</th><th>Hitanshu</th><th>Shruti</th><th>Harshita</th></tr></thead><tbody><tr><td class="n">1</td><td>Confirm which homes are Ready for Dec and Jan. Write the spec checklist</td><td>Build the lead list: past guests, cohort contacts, Yashaswini</td><td>Rate card and margin floor. Draft the corporate agreement</td><td>Portal v0: request form, inventory list</td></tr><tr><td class="n">2</td><td>Visit 2 partner providers</td><td>10 discovery calls</td><td>Invoice and deposit templates, GST answer from the CA</td><td>Company accounts and HR logins</td></tr><tr><td class="n">3</td><td>Sign 1 partner, 2 owner homes</td><td>3 proposals out</td><td>Unit P&amp;L template for every live home</td><td>Link the portal to PMS availability</td></tr><tr><td class="n">4</td><td>Run the first corporate move-in end to end</td><td>First company signed</td><td>First monthly close</td><td>First company using the portal</td></tr></tbody></table></div>
+<p><strong>Goals for this cycle:</strong> 10 flexi homes filled, 5 owner partnerships, 3 corporate partnerships.</p>
+</section><section class="band" id="open-decisions"><h2>Open decisions</h2>
+<p>Answer these and I&#x27;ll update the playbook and diagrams.</p>
+<ol><li><strong>Issue response times:</strong> 30 minutes to acknowledge, 4 hours to fix urgent issues, 48 hours for the rest?</li><li><strong>Qualified company:</strong> what&#x27;s the minimum? For example, 2+ relocating joiners a quarter.</li><li><strong>Corporate rate card:</strong> same as individuals, or a volume rate for 3+ homes?</li><li><strong>Margin target:</strong> what floor triggers a fix plan?</li><li><strong>GST:</strong> structure for company-pay invoices. Needs a CA.</li><li><strong>Growth seat:</strong> who owns cost per direct booking?</li><li><strong>Backup:</strong> who runs ops when Keerthan is away?</li></ol></section></main>
+<footer>Draft v0.1, 6 Dec 2026. Diagrams are generated from one source, so the BPMN files, Mermaid code and pictures always match. Paste copied BPMN XML into bpmn.io or Camunda Modeler to edit.</footer>
+<script>
+{
+ for (const b of document.querySelectorAll('button[data-copy]')) {
+  b.addEventListener('click', async () => {
+   const src = document.getElementById(b.dataset.copy);
+   const label = b.textContent;
+   try { await navigator.clipboard.writeText(src ? src.textContent : ''); b.textContent = 'Copied'; b.classList.add('ok'); }
+   catch (e) { b.textContent = 'Copy blocked'; }
+   setTimeout(() => { b.textContent = label; b.classList.remove('ok'); }, 1600);
+  });
+ }
+}
+</script>
+</body>
+</html>

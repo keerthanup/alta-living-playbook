@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alta Living Corporate Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an operating manual for a four-person team, calm and exact, every owner and rule visible.
+   IDEA: the brand's own canvas: deep green field, one warm yellow slab, process sheets pinned below.
+   PICTURE: the system map of five SOPs on the green band, then a swimlane per SOP.
+   COLOUR and TYPE: Alta deep green #17352c, warm yellow #ffd84a for decisions and the 48h promise, white; Inter Tight + Inter.
+   LAYOUT: green first screen with title and map, section links, then rules, tables and swimlanes in one reading column. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0f1a16);--ink:light-dark(#14211c,#e9efe9);--muted:light-dark(#4b5a53,#a9b7af);
+ --green:#17352c;--line:light-dark(#d9e0dc,#2c3a34);--card:light-dark(#ffffff,#15231e);--gate:#ffd84a;
+ --flowlabel:light-dark(#7a5200,#ffd84a);--soft:light-dark(#f5f7f5,#14201b);
+ --lane-founder:light-dark(#e3efe9,#1d3a31);--lane-cfo:light-dark(#e8ecf8,#232c45);--lane-sales:light-dark(#fdf1d2,#3e3418);
+ --lane-dev:light-dark(#f0e6f6,#352640);--lane-hk:light-dark(#e6f2f4,#1d3539);--lane-ext:light-dark(#f4f2ee,#2a2925)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px);margin-top:.2em}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.hero{background:var(--green);color:#f3f7f4}
+.hero .in{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,60px) max(5vw,16px) clamp(20px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{color:#cfe0d6;font-size:17px;max-width:46ch;margin:0 0 14px}
+.hero .kpis{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hero .kpi{border:1px solid #3d6153;border-radius:10px;padding:8px 12px;font-size:14px;color:#e8f1ec}
+.hero .kpi b{display:block;font:700 22px "Inter Tight",sans-serif;color:#fff}
+.hero .kpi.y{background:var(--gate);border-color:var(--gate);color:#14211c}.hero .kpi.y b{color:#14211c}
+.map{color:#f3f7f4;--card:#1d4337;--gate:#ffd84a}.map svg{width:100%;height:auto;display:block}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);overflow-x:auto}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px;border-radius:999px;border:1px solid var(--line);min-height:44px;display:inline-flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft);outline:2px solid var(--green);outline-offset:1px}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+section.band{border-bottom:1px solid var(--line)}
+section.band:empty{display:none}
+p,li{max-width:72ch}ul,ol{padding-left:1.3em}li{margin:.25em 0}
+.prop{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--gate);color:#14211c;vertical-align:1px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0 22px}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 10px;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;width:2.5em;color:var(--muted)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+figure.proc{margin:8px 0 26px}
+.diag{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:10px;color:var(--ink)}
+.diag svg{display:block;color:var(--ink);height:auto;max-width:none}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.copies{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 14px Inter,sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--gate);outline-offset:2px}
+button.ok{background:var(--green);color:#fff;border-color:var(--green)}
+footer{padding:28px max(5vw,16px);color:var(--muted);font-size:14px;max-width:1240px;margin:0 auto}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td.n{width:auto;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--muted)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="hero"><div class="in">
+ <div>
+  <h1>Alta Living corporate playbook</h1>
+  <p>Five processes and four people. They take Alta from guests paying for themselves to companies paying for their people.</p>
+  <p>The promise to every company: a ready home within 48 hours when one exists, and a confirmed date within 7 days when it doesn't.</p>
+  <div class="kpis">
+   <div class="kpi y"><b>10</b>flexi homes filled</div>
+   <div class="kpi"><b>5</b>owner partnerships</div>
+   <div class="kpi"><b>3</b>corporate partnerships</div>
+  </div>
+ </div>
+ <figure class="map" style="margin:0">{{OVERVIEW}}</figure>
+</div></header>
+<nav class="scroll" aria-label="Sections">{{NAV}}</nav>
+<main><section class="band" id="intro">{{BODY}}</section></main>
+<footer>Draft v0.1, 6 Dec 2026. Diagrams are generated from one source, so the BPMN files, Mermaid code and pictures always match. Paste copied BPMN XML into bpmn.io or Camunda Modeler to edit.</footer>
+<script>
+{
+ for (const b of document.querySelectorAll('button[data-copy]')) {
+  b.addEventListener('click', async () => {
+   const src = document.getElementById(b.dataset.copy);
+   const label = b.textContent;
+   try { await navigator.clipboard.writeText(src ? src.textContent : ''); b.textContent = 'Copied'; b.classList.add('ok'); }
+   catch (e) { b.textContent = 'Copy blocked'; }
+   setTimeout(() => { b.textContent = label; b.classList.remove('ok'); }, 1600);
+  });
+ }
+}
+</script>
+</body>
+</html>
