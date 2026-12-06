@@ -2,7 +2,7 @@
 
 SOPs and BPMN process diagrams for running Alta Living's corporate flexi-housing business: supply (owner and partner homes), corporate sales, stays and the monthly money cycle.
 
-**Read it:** start with `alta-living-sops.md` (GitHub shows the diagrams inline). For the full visual page, download `docs/index.html` and open it in a browser.
+**Read it:** https://keerthanup.github.io/alta-living-playbook/ (GitHub Pages, served from `docs/`). The text version with Mermaid diagrams is `alta-living-sops.md`.
 
 ## What's here
 
@@ -18,6 +18,6 @@ SOPs and BPMN process diagrams for running Alta Living's corporate flexi-housing
 
 1. Edit the text in `alta-living-sops.md`, or the process steps in `tools/build.py` (`PROCESSES`).
 2. Run `python3 tools/build.py`.
-3. Commit and push.
+3. Commit and push. The site updates in a minute or two.
 
 Team: Keerthan (Founder) · Hitanshu (Sales) · Shruti (CFO) · Harshita (Developer)
